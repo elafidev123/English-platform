@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Miss Eman Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root{--main:#1a2a6c;--blue:#4facfe;--grad:linear-gradient(135deg,#1a2a6c,#4f8cff);--bg:#f5f5f0;--bg2:#fafaf7;--txt:#1e293b;--txt2:#64748b;--brd:#e8e8e0;--card:#fafaf7;--shd:0 10px 30px rgba(0,0,0,.04);--side:#0f172a;--side-txt:#94a3b8;--side-active:#4facfe;--tr:all .3s ease}
+        [data-theme="dark"]{--bg:#0f172a;--bg2:#1e293b;--txt:#e2e8f0;--txt2:#94a3b8;--brd:#334155;--card:#1e293b;--shd:0 10px 30px rgba(0,0,0,.3)}
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',sans-serif}
+        body{background:var(--bg);color:var(--txt);display:flex;min-height:100vh;transition:background .4s,color .4s}
+
+        /* ========== SIDEBAR ========== */
+        .sidebar{width:260px;background:var(--side);color:#fff;position:fixed;top:0;right:0;height:100vh;overflow-y:auto;z-index:100;transition:width .3s,transform .3s}
+        .sidebar.collapsed{width:70px}
+        .sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:#334155;border-radius:10px}
+        .sb-header{padding:20px;text-align:center;border-bottom:1px solid #1e293b}
+        .sb-header h2{font-size:1rem;color:var(--blue);margin-bottom:4px;white-space:nowrap;overflow:hidden}
+        .sb-header p{font-size:.75rem;color:var(--side-txt);white-space:nowrap;overflow:hidden}
+        .collapsed .sb-header h2,.collapsed .sb-header p{display:none}
+        .sb-nav{padding:10px 0}
+        .sb-item{display:flex;align-items:center;gap:12px;padding:12px 20px;cursor:pointer;transition:var(--tr);color:var(--side-txt);border-right:3px solid transparent;font-size:.88rem;white-space:nowrap}
+        .sb-item:hover{background:rgba(79,172,254,.08);color:#fff}
+        .sb-item.active{background:rgba(79,172,254,.12);color:var(--side-active);border-right-color:var(--side-active)}
+        .sb-item i{width:20px;text-align:center;font-size:1rem;flex-shrink:0}
+        .collapsed .sb-item span{display:none}
+        .collapsed .sb-item{justify-content:center;padding:12px 0}
+        .sb-divider{height:1px;background:#1e293b;margin:8px 16px}
+        .sb-badge{background:#ef4444;color:#fff;font-size:.65rem;padding:2px 7px;border-radius:50px;margin-right:auto}
+        .collapsed .sb-badge{display:none}
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content{margin-right:260px;flex:1;transition:margin-right .3s}
+        .sidebar.collapsed~.main-content{margin-right:70px}
+
+        /* ========== TOP BAR ========== */
+        .topbar{background:var(--card);border-bottom:1px solid var(--brd);padding:12px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;transition:background .4s}
+        .topbar-right{display:flex;align-items:center;gap:12px}
+        .topbar-right h3{color:var(--txt);font-size:1rem}
+        .topbar-left{display:flex;align-items:center;gap:10px}
+        .tb-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--brd);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txt);transition:var(--tr);font-size:.9rem}
+        .tb-btn:hover{border-color:var(--blue);color:var(--blue)}
+        .toggle-sb{display:none}
+        @media(max-width:768px){.toggle-sb{display:flex}.sidebar{transform:translateX(100%)}.sidebar.open{transform:translateX(0)}.main-content{margin-right:0!important}}
+
+        /* ========== DASHBOARD ========== */
+        .page{display:none;padding:25px}
+        .page.active{display:block}
+        .dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:25px}
+        .ds-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px;display:flex;align-items:center;gap:15px;transition:var(--tr);box-shadow:var(--shd)}
+        .ds-card:hover{transform:translateY(-4px);border-color:var(--blue)}
+        .ds-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;flex-shrink:0}
+        .ds-info h4{font-size:1.5rem;font-weight:800;color:var(--txt)}
+        .ds-info p{font-size:.78rem;color:var(--txt2)}
+
+        /* Charts */
+        .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:25px}
+        @media(max-width:900px){.charts-row{grid-template-columns:1fr}}
+        .chart-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px;box-shadow:var(--shd)}
+        .chart-card h3{color:var(--txt);font-size:.95rem;margin-bottom:15px;display:flex;align-items:center;gap:8px}
+        .chart-card h3 i{color:var(--blue)}
+
+        /* Map */
+        .map-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px;box-shadow:var(--shd);margin-bottom:25px}
+        .map-card h3{color:var(--txt);font-size:.95rem;margin-bottom:15px;display:flex;align-items:center;gap:8px}
+        .map-card h3 i{color:var(--blue)}
+        .gov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+        .gov-item{background:var(--bg);border:1px solid var(--brd);border-radius:12px;padding:12px;text-align:center;transition:var(--tr)}
+        .gov-item:hover{border-color:var(--blue);transform:translateY(-2px)}
+        .gov-item .gv-name{font-size:.82rem;color:var(--txt2);margin-bottom:4px}
+        .gov-item .gv-count{font-size:1.2rem;font-weight:800;color:var(--txt)}
+        .gov-item .gv-bar{height:4px;background:var(--brd);border-radius:2px;margin-top:6px;overflow:hidden}
+        .gov-item .gv-bar-fill{height:100%;background:var(--grad);border-radius:2px;transition:width .8s}
+
+        /* Rankings */
+        .rank-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px;box-shadow:var(--shd);margin-bottom:25px}
+        .rank-card h3{color:var(--txt);font-size:.95rem;margin-bottom:15px;display:flex;align-items:center;gap:8px}
+        .rank-card h3 i{color:var(--blue)}
+        .rank-table{width:100%;border-collapse:collapse}
+        .rank-table th{background:var(--bg);color:var(--txt2);padding:10px;font-size:.8rem;text-align:right;border-bottom:2px solid var(--brd)}
+        .rank-table td{padding:10px;font-size:.85rem;border-bottom:1px solid var(--brd);color:var(--txt)}
+        .rank-medal{font-size:1.1rem}
+
+        /* Activity Log */
+        .act-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px;box-shadow:var(--shd)}
+        .act-card h3{color:var(--txt);font-size:.95rem;margin-bottom:15px;display:flex;align-items:center;gap:8px}
+        .act-card h3 i{color:var(--blue)}
+        .act-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;margin-bottom:6px;transition:var(--tr);border:1px solid transparent}
+        .act-item:hover{background:rgba(79,172,254,.04);border-color:var(--brd)}
+        .act-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+        .act-ic.login{background:rgba(16,185,129,.1);color:#10b981}
+        .act-ic.watch{background:rgba(79,172,254,.1);color:#4facfe}
+        .act-ic.exam{background:rgba(168,85,247,.1);color:#a855f7}
+        .act-ic.cheat{background:rgba(239,68,68,.1);color:#ef4444}
+        .act-ic.code{background:rgba(245,158,11,.1);color:#f59e0b}
+        .act-ic.register{background:rgba(34,197,94,.1);color:#22c55e}
+        .act-info{flex:1}.act-info h4{font-size:.85rem;color:var(--txt);font-weight:700}.act-info p{font-size:.75rem;color:var(--txt2)}
+        .act-meta{text-align:left;font-size:.72rem;color:var(--txt2)}
+
+        /* ========== ADMIN PAGES COMMON ========== */
+        .page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+        .page-header h2{font-size:1.2rem;color:var(--txt);display:flex;align-items:center;gap:8px}
+        .page-header h2 i{color:var(--blue)}
+        .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+        .btn-admin{padding:8px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer;transition:var(--tr);font-size:.82rem;display:flex;align-items:center;gap:6px}
+        .btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 15px rgba(79,140,255,.2)}
+        .btn-primary:hover{transform:scale(1.02);box-shadow:0 6px 20px rgba(79,140,255,.3)}
+        .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+        .btn-success{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff}
+        .btn-outline{background:transparent;border:2px solid var(--brd);color:var(--txt)}
+        .btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+        .btn-warning{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+
+        /* Filters */
+        .filters-bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+        .filter-input{padding:8px 14px;border:2px solid var(--brd);border-radius:12px;background:var(--card);color:var(--txt);outline:none;font-size:.85rem;transition:.3s}
+        .filter-input:focus{border-color:var(--blue)}
+        .filter-select{padding:8px 14px;border:2px solid var(--brd);border-radius:12px;background:var(--card);color:var(--txt);outline:none;font-size:.85rem;cursor:pointer}
+
+        /* Tables */
+        .admin-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--brd);box-shadow:var(--shd)}
+        .admin-table thead{background:var(--bg)}
+        .admin-table th{padding:12px 14px;text-align:right;font-size:.82rem;color:var(--txt2);font-weight:700;border-bottom:2px solid var(--brd);white-space:nowrap}
+        .admin-table td{padding:10px 14px;font-size:.83rem;color:var(--txt);border-bottom:1px solid var(--brd)}
+        .admin-table tr:hover{background:rgba(79,172,254,.03)}
+        .status-badge{padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700}
+        .st-active{background:rgba(16,185,129,.1);color:#10b981;border:1px solid rgba(16,185,129,.3)}
+        .st-inactive{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.3)}
+        .st-used{background:rgba(168,85,247,.1);color:#a855f7;border:1px solid rgba(168,85,247,.3)}
+        .st-free{background:rgba(79,172,254,.1);color:#4facfe;border:1px solid rgba(79,172,254,.3)}
+        .table-actions{display:flex;gap:5px}
+        .ta-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--brd);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:var(--tr);color:var(--txt2)}
+        .ta-btn:hover{border-color:var(--blue);color:var(--blue)}
+        .ta-btn.ta-danger:hover{border-color:#ef4444;color:#ef4444}
+        .ta-btn.ta-success:hover{border-color:#22c55e;color:#22c55e}
+
+        /* Modal */
+        .admin-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);z-index:200;display:none;align-items:center;justify-content:center;padding:15px}
+        .admin-modal.open{display:flex}
+        .modal-card{background:var(--card);border-radius:22px;padding:25px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,.3)}
+        .modal-card h3{color:var(--txt);margin-bottom:18px;display:flex;align-items:center;gap:8px;font-size:1rem}
+        .modal-card h3 i{color:var(--blue)}
+        .form-group{margin-bottom:12px}
+        .form-group label{display:block;font-size:.82rem;font-weight:700;color:var(--txt2);margin-bottom:5px}
+        .form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;border:2px solid var(--brd);border-radius:12px;background:var(--bg);color:var(--txt);outline:none;font-size:.88rem;transition:.3s}
+        .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+        .form-group textarea{min-height:80px;resize:vertical}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        @media(max-width:500px){.form-row{grid-template-columns:1fr}}
+        .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+        /* Toast */
+        .toast{position:fixed;bottom:25px;left:25px;background:#1e293b;color:#fff;padding:12px 22px;border-radius:14px;font-size:.88rem;font-weight:700;z-index:9999;display:none;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:toastIn .4s ease}
+        @keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+        .toast.success{border-right:4px solid #22c55e}.toast.error{border-right:4px solid #ef4444}.toast.info{border-right:4px solid #4facfe}
+        .toast.show{display:flex}
+
+        /* Empty State */
+        .empty-state{text-align:center;padding:50px 20px;color:var(--txt2)}
+        .empty-state i{font-size:3rem;margin-bottom:12px;opacity:.5}
+        .empty-state h3{margin-bottom:6px;color:var(--txt)}
+        .empty-state p{font-size:.88rem}
+
+        /* Responsive Table */
+        .table-wrap{overflow-x:auto;border-radius:18px}
+        .table-wrap::-webkit-scrollbar{height:6px}.table-wrap::-webkit-scrollbar-thumb{background:var(--blue);border-radius:10px}
+
+        /* Quick Stats Cards */
+        .quick-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+        .qk-card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:16px;text-align:center;transition:var(--tr)}
+        .qk-card:hover{border-color:var(--blue)}
+        .qk-card .qk-num{font-size:1.4rem;font-weight:800;color:var(--txt)}
+        .qk-card .qk-label{font-size:.78rem;color:var(--txt2)}
+    </style>
+</head>
+<body>
+
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar" id="sidebar">
+    <div class="sb-header">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Miss Eman</h2>
+        <p>لوحة التحكم</p>
+    </div>
+    <nav class="sb-nav">
+        <div class="sb-item active" onclick="goPage('dashboard',this)"><i class="fa-solid fa-chart-pie"></i><span>الرئيسية</span></div>
+        <div class="sb-item" onclick="goPage('students',this)"><i class="fa-solid fa-users"></i><span>الطلاب</span><span class="sb-badge" id="stdCount">0</span></div>
+        <div class="sb-item" onclick="goPage('courses',this)"><i class="fa-solid fa-book-open"></i><span>الكورسات</span></div>
+        <div class="sb-item" onclick="goPage('content',this)"><i class="fa-solid fa-video"></i><span>المحتوى</span></div>
+        <div class="sb-divider"></div>
+        <div class="sb-item" onclick="goPage('exams',this)"><i class="fa-solid fa-clipboard-check"></i><span>الامتحانات</span></div>
+        <div class="sb-item" onclick="goPage('codes',this)"><i class="fa-solid fa-key"></i><span>الأكواد</span></div>
+        <div class="sb-item" onclick="goPage('notifications',this)"><i class="fa-solid fa-bell"></i><span>الإشعارات</span></div>
+        <div class="sb-divider"></div>
+        <div class="sb-item" onclick="goPage('settings',this)"><i class="fa-solid fa-gear"></i><span>الإعدادات</span></div>
+        <div class="sb-divider"></div>
+        <div class="sb-item" onclick="window.open('index.html','_blank')"><i class="fa-solid fa-external-link"></i><span>المنصة</span></div>
+        <div class="sb-item" onclick="exportAll()"><i class="fa-solid fa-download"></i><span>تصدير البيانات</span></div>
+        <div class="sb-item" onclick="if(confirm('مسح كل البيانات؟')){PlatformDB.reset();location.reload()}"><i class="fa-solid fa-trash"></i><span>مسح البيانات</span></div>
+    </nav>
+</aside>
+
+<!-- ========== MAIN CONTENT ========== -->
+<div class="main-content">
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-right">
+            <button class="tb-btn toggle-sb" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+            <h3 id="pageTitle"><i class="fa-solid fa-chart-pie"></i> الرئيسية</h3>
+        </div>
+        <div class="topbar-left">
+            <button class="tb-btn" onclick="toggleAdminTheme()"><i class="fa-solid fa-moon" id="admThIc"></i></button>
+            <button class="tb-btn" onclick="location.reload()"><i class="fa-solid fa-rotate"></i></button>
+        </div>
+    </div>
+
+    <!-- ========== DASHBOARD PAGE ========== -->
+    <div class="page active" id="pg-dashboard">
+        <div class="dash-stats" id="dashStats"></div>
+        <div class="charts-row">
+            <div class="chart-card"><h3><i class="fa-solid fa-chart-line"></i> الاشتراكات الشهرية</h3><canvas id="subChart" height="200"></canvas></div>
+            <div class="chart-card"><h3><i class="fa-solid fa-chart-doughnut"></i> توزيع المراحل</h3><canvas id="gradeChart" height="200"></canvas></div>
+        </div>
+        <div class="map-card">
+            <h3><i class="fa-solid fa-map-location-dot"></i> توزيع الطلاب حسب المحافظة</h3>
+            <div class="gov-grid" id="govGrid"></div>
+        </div>
+        <div class="charts-row">
+            <div class="rank-card">
+                <h3><i class="fa-solid fa-trophy"></i> ترتيب الطلاب</h3>
+                <div class="table-wrap"><table class="rank-table" id="rankTable"><thead><tr><th>#</th><th>الاسم</th><th>المتوسط</th><th>الامتحانات</th></tr></thead><tbody></tbody></table></div>
+            </div>
+            <div class="act-card">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> آخر النشاطات</h3>
+                <div id="actList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== STUDENTS PAGE ========== -->
+    <div class="page" id="pg-students"></div>
+
+    <!-- ========== COURSES PAGE ========== -->
+    <div class="page" id="pg-courses"></div>
+
+    <!-- ========== CONTENT PAGE ========== -->
+    <div class="page" id="pg-content"></div>
+
+    <!-- ========== EXAMS PAGE ========== -->
+    <div class="page" id="pg-exams"></div>
+
+    <!-- ========== CODES PAGE ========== -->
+    <div class="page" id="pg-codes"></div>
+
+    <!-- ========== NOTIFICATIONS PAGE ========== -->
+    <div class="page" id="pg-notifications"></div>
+
+    <!-- ========== SETTINGS PAGE ========== -->
+    <div class="page" id="pg-settings"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i><span id="toastMsg">تم بنجاح</span></div>
+
+<!-- ========== SCRIPTS ========== -->
+<script src="db.js"></script>
+<script src="api.js"></script>
+<script>
+// ========== GLOBAL HELPERS ==========
+function goPage(name,el){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('pg-'+name).classList.add('active');
+    document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+    if(el)el.classList.add('active');
+    const titles={'dashboard':'<i class="fa-solid fa-chart-pie"></i> الرئيسية','students':'<i class="fa-solid fa-users"></i> الطلاب','courses':'<i class="fa-solid fa-book-open"></i> الكورسات','content':'<i class="fa-solid fa-video"></i> المحتوى','exams':'<i class="fa-solid fa-clipboard-check"></i> الامتحانات','codes':'<i class="fa-solid fa-key"></i> الأكواد','notifications':'<i class="fa-solid fa-bell"></i> الإشعارات','settings':'<i class="fa-solid fa-gear"></i> الإعدادات'};
+    document.getElementById('pageTitle').innerHTML=titles[name]||name;
+    // Load page data
+    if(name==='dashboard')loadDashboard();
+    if(name==='students')loadStudents();
+    if(name==='courses')loadCourses();
+    if(name==='content')loadContent();
+    if(name==='exams')loadExams();
+    if(name==='codes')loadCodes();
+    if(name==='notifications')loadNotifications();
+    if(name==='settings')loadSettings();
+    // Close sidebar on mobile
+    document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+
+function toggleAdminTheme(){
+    const b=document.body,i=document.getElementById('admThIc');
+    if(b.getAttribute('data-theme')==='dark'){b.removeAttribute('data-theme');i.className='fa-solid fa-moon';localStorage.setItem('adm_th','l')}
+    else{b.setAttribute('data-theme','dark');i.className='fa-solid fa-sun';localStorage.setItem('adm_th','d')}
+    // Redraw charts
+    setTimeout(()=>{if(document.getElementById('pg-dashboard').classList.contains('active'))loadDashboard()},100);
+}
+
+function showToast(msg,type){const t=document.getElementById('toast');t.className='toast show '+(type||'success');document.getElementById('toastMsg').textContent=msg;setTimeout(()=>t.classList.remove('show'),3000)}
+
+function exportAll(){
+    const data=API.exportAllData();
+    const blob=new Blob([data],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='platform_backup_'+new Date().toISOString().split('T')[0]+'.json';a.click();
+    showToast('تم تصدير البيانات بنجاح');
+}
+
+function timeAgo(date){
+    const diff=Date.now()-new Date(date).getTime();
+    const mins=Math.floor(diff/60000);
+    if(mins<1)return'الآن';if(mins<60)return mins+' دقيقة';
+    const hrs=Math.floor(mins/60);if(hrs<24)return hrs+' ساعة';
+    const days=Math.floor(hrs/24);return days+' يوم';
+}
+
+// ========== THEME INIT ==========
+(function(){if(localStorage.getItem('adm_th')==='d'){document.body.setAttribute('data-theme','dark');document.getElementById('admThIc').className='fa-solid fa-sun'}})();
+
+// ========== DASHBOARD ==========
+let subChartInstance=null,gradeChartInstance=null;
+
+function loadDashboard(){
+    const stats=API.getDashboardStats();
+    document.getElementById('stdCount').textContent=stats.totalStudents;
+
+    // Stats cards
+    document.getElementById('dashStats').innerHTML=`
+    <div class="ds-card"><div class="ds-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"><i class="fa-solid fa-users"></i></div><div class="ds-info"><h4>${stats.totalStudents}</h4><p>إجمالي الطلاب</p></div></div>
+    <div class="ds-card"><div class="ds-icon" style="background:linear-gradient(135deg,#22c55e,#16a34a)"><i class="fa-solid fa-user-check"></i></div><div class="ds-info"><h4>${stats.activeStudents}</h4><p>طلاب نشطين</p></div></div>
+    <div class="ds-card"><div class="ds-icon" style="background:linear-gradient(135deg,#a855f7,#7c3aed)"><i class="fa-solid fa-credit-card"></i></div><div class="ds-info"><h4>${stats.totalSubs}</h4><p>إجمالي الاشتراكات</p></div></div>
+    <div class="ds-card"><div class="ds-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><i class="fa-solid fa-coins"></i></div><div class="ds-info"><h4>${stats.totalRevenue.toLocaleString()}</h4><p>الإيرادات (ج.م)</p></div></div>
+    <div class="ds-card"><div class="ds-icon" style="background:linear-gradient(135deg,#ef4444,#dc2626)"><i class="fa-solid fa-chart-line"></i></div><div class="ds-info"><h4>${stats.successRate}</h4><p>نسبة النجاح</p></div></div>
+    <div class="ds-card"><div class="ds-icon" style="background:linear-gradient(135deg,#10b981,#059669)"><i class="fa-solid fa-eye"></i></div><div class="ds-info"><h4>${stats.todayVisits.toLocaleString()}</h4><p>زيارات اليوم</p></div></div>`;
+
+    // Subscription Chart
+    const monthlyData=API.getMonthlySubscriptions();
+    const ctx1=document.getElementById('subChart').getContext('2d');
+    if(subChartInstance)subChartInstance.destroy();
+    const txtColor=getComputedStyle(document.body).getPropertyValue('--txt2').trim()||'#64748b';
+    subChartInstance=new Chart(ctx1,{type:'line',data:{labels:monthlyData.map(m=>m.month),datasets:[{label:'الاشتراكات',data:monthlyData.map(m=>m.count),borderColor:'#4facfe',backgroundColor:'rgba(79,172,254,.1)',fill:true,tension:.4,pointBackgroundColor:'#4facfe',pointRadius:5}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{color:txtColor},grid:{color:'rgba(128,128,128,.1)'}},x:{ticks:{color:txtColor},grid:{display:false}}}}});
+
+    // Grade Chart
+    const students=API.getAllStudents();
+    const gradeCounts={};students.forEach(s=>{gradeCounts[s.grade]=(gradeCounts[s.grade]||0)+1});
+    const ctx2=document.getElementById('gradeChart').getContext('2d');
+    if(gradeChartInstance)gradeChartInstance.destroy();
+    gradeChartInstance=new Chart(ctx2,{type:'doughnut',data:{labels:Object.keys(gradeCounts),datasets:[{data:Object.values(gradeCounts),backgroundColor:['#4facfe','#22c55e','#a855f7','#f59e0b','#ef4444'],borderWidth:0}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:txtColor,padding:15}}}}});
+
+    // Governorate Map
+    const govStats=API.getGovernorateStats();
+    const maxGov=Math.max(...Object.values(govStats));
+    const govGrid=document.getElementById('govGrid');
+    govGrid.innerHTML=Object.entries(govStats).sort((a,b)=>b[1]-a[1]).map(([name,count])=>`
+    <div class="gov-item"><div class="gv-name">${name}</div><div class="gv-count">${count}</div><div class="gv-bar"><div class="gv-bar-fill" style="width:${Math.round(count/maxGov*100)}%"></div></div></div>`).join('');
+
+    // Rankings
+    const rankings=API.getStudentRankings().slice(0,10);
+    const rBody=document.querySelector('#rankTable tbody');
+    rBody.innerHTML=rankings.map((s,i)=>{
+        const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+        return`<tr><td class="rank-medal">${medal}</td><td>${s.name}</td><td><b>${s.avgScore}%</b></td><td>${s.examsCount}</td></tr>`;
+    }).join('');
+
+    // Activity Log
+    const activities=API.getActivityLog().slice(0,15);
+    const actList=document.getElementById('actList');
+    const actionIcons={login:'login',watch_video:'watch',exam_submit:'exam',cheat_attempt:'cheat',code_activate:'code',register:'register'};
+    const actionLabels={login:'fa-solid fa-right-to-bracket',watch_video:'fa-solid fa-play',exam_submit:'fa-solid fa-file-circle-check',cheat_attempt:'fa-solid fa-triangle-exclamation',code_activate:'fa-solid fa-key',register:'fa-solid fa-user-plus'};
+    actList.innerHTML=activities.map(a=>{
+        const student=API.getStudent(a.studentId);
+        const sName=student?student.name:'طالب #'+a.studentId;
+        const icClass=actionIcons[a.action]||'login';
+        const icIcon=actionLabels[a.action]||'fa-solid fa-circle';
+        return`<div class="act-item"><div class="act-ic ${icClass}"><i class="${icIcon}"></i></div><div class="act-info"><h4>${sName}</h4><p>${a.detail}</p></div><div class="act-meta">${a.device}<br>${timeAgo(a.date)}</div></div>`;
+    }).join('');
+}
+
+// ========== STUDENTS PAGE ==========
+function loadStudents(){
+    const students=API.getAllStudents();
+    const courses=API.getAllCourses();
+    const pg=document.getElementById('pg-students');
+    pg.innerHTML=`
+    <div class="page-header"><h2><i class="fa-solid fa-users"></i> إدارة الطلاب (${students.length})</h2>
+    <div class="header-actions"><button class="btn-admin btn-outline" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> تصدير CSV</button></div></div>
+    <div class="filters-bar">
+        <input class="filter-input" placeholder="🔍 بحث بالاسم أو الموبايل..." id="stdSearch" oninput="filterStudents()">
+        <select class="filter-select" id="stdGradeFilter" onchange="filterStudents()"><option value="">كل المراحل</option><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select>
+        <select class="filter-select" id="stdStatusFilter" onchange="filterStudents()"><option value="">كل الحالات</option><option value="active">نشط</option><option value="inactive">غير نشط</option></select>
+        <select class="filter-select" id="stdTypeFilter" onchange="filterStudents()"><option value="">كل الأنواع</option><option value="سنتر">سنتر</option><option value="أون لاين">أون لاين</option></select>
+    </div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الاسم</th><th>الموبايل</th><th>المرحلة</th><th>النوع</th><th>المحافظة</th><th>الكورسات</th><th>الحالة</th><th>آخر دخول</th><th>إجراءات</th></tr></thead><tbody id="stdBody"></tbody></table></div>`;
+    renderStudentsTable(students);
+}
+
+function renderStudentsTable(students){
+    const courses=API.getAllCourses();
+    const body=document.getElementById('stdBody');
+    if(!body)return;
+    body.innerHTML=students.map(s=>{
+        const courseNames=s.courses.map(cId=>{const c=courses.find(co=>co.id===cId);return c?c.title:'#'+cId}).join(', ');
+        const statusClass=s.status==='active'?'st-active':'st-inactive';
+        const statusText=s.status==='active'?'نشط':'غير نشط';
+        return`<tr>
+            <td>${s.id}</td><td><b>${s.name}</b></td><td>${s.phone}</td><td>${s.grade}</td>
+            <td>${s.type}</td><td>${s.governorate}</td><td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${courseNames}">${courseNames||'-'}</td>
+            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            <td style="font-size:.75rem">${timeAgo(s.lastLogin)}</td>
+            <td><div class="table-actions">
+                <button class="ta-btn" title="عرض" onclick="viewStudent(${s.id})"><i class="fa-solid fa-eye"></i></button>
+                <button class="ta-btn ${s.status==='active'?'ta-danger':'ta-success'}" title="${s.status==='active'?'إيقاف':'تفعيل'}" onclick="toggleStd(${s.id})"><i class="fa-solid fa-${s.status==='active'?'ban':'check'}"></i></button>
+            </div></td></tr>`;
+    }).join('');
+}
+
+function filterStudents(){
+    const search=(document.getElementById('stdSearch').value||'').toLowerCase();
+    const grade=document.getElementById('stdGradeFilter').value;
+    const status=document.getElementById('stdStatusFilter').value;
+    const type=document.getElementById('stdTypeFilter').value;
+    let students=API.getAllStudents();
+    if(search)students=students.filter(s=>s.name.toLowerCase().includes(search)||s.phone.includes(search));
+    if(grade)students=students.filter(s=>s.grade===grade);
+    if(status)students=students.filter(s=>s.status===status);
+    if(type)students=students.filter(s=>s.type===type);
+    renderStudentsTable(students);
+}
+
+function toggleStd(id){const s=API.toggleStudentStatus(id);if(s){showToast(s.status==='active'?'تم تفعيل الطالب':'تم إيقاف الطالب');loadStudents()}}
+
+function viewStudent(id){
+    const s=API.getStudent(id);if(!s)return;
+    const courses=API.getAllCourses();
+    const results=API.getExamResultsForStudent(id);
+    const courseNames=s.courses.map(cId=>{const c=courses.find(co=>co.id===cId);return c?c.title:'#'+cId}).join('<br>');
+    const resultsHtml=results.length>0?results.map(r=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--brd)"><span>${r.examId}</span><span style="font-weight:800;color:${r.passed?'#22c55e':'#ef4444'}">${r.score}%</span></div>`).join(''):'<p style="color:var(--txt2)">لا توجد نتائج</p>';
+
+    // Create modal
+    let modal=document.getElementById('studentModal');
+    if(!modal){modal=document.createElement('div');modal.id='studentModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-user"></i> ${s.name}</h3>
+        <div class="form-row"><div class="form-group"><label>الموبايل</label><input value="${s.phone}" readonly></div><div class="form-group"><label>البريد</label><input value="${s.email}" readonly></div></div>
+        <div class="form-row"><div class="form-group"><label>ولي الأمر</label><input value="${s.parentPhone}" readonly></div><div class="form-group"><label>المرحلة</label><input value="${s.grade}" readonly></div></div>
+        <div class="form-row"><div class="form-group"><label>المحافظة</label><input value="${s.governorate}" readonly></div><div class="form-group"><label>المدينة</label><input value="${s.city}" readonly></div></div>
+        <div class="form-group"><label>الكورسات المفعلة</label><div style="background:var(--bg);padding:10px;border-radius:12px;font-size:.85rem">${courseNames||'لا يوجد'}</div></div>
+        <div class="form-group"><label>تفعيل كورس يدوي</label>
+        <select id="manualCourseActivate"><option value="">اختر كورس</option>${courses.filter(c=>!s.courses.includes(c.id)).map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select></div>
+        <button class="btn-admin btn-success" style="margin-bottom:12px" onclick="manualActivateCourse(${s.id})"><i class="fa-solid fa-plus"></i> تفعيل الكورس</button>
+        <div class="form-group"><label>نتائج الامتحانات</label><div style="background:var(--bg);padding:10px;border-radius:12px;max-height:200px;overflow-y:auto">${resultsHtml}</div></div>
+        <div class="modal-actions"><button class="btn-admin btn-outline" onclick="closeModal('studentModal')">إغلاق</button></div>
+    </div>`;
+    modal.classList.add('open');
+}
+
+function manualActivateCourse(studentId){
+    const sel=document.getElementById('manualCourseActivate');
+    if(!sel||!sel.value){showToast('اختر كورس أولاً','error');return}
+    API.activateCourseForStudent(studentId,parseInt(sel.value));
+    showToast('تم تفعيل الكورس بنجاح');
+    viewStudent(studentId);loadStudents();
+}
+
+function closeModal(id){const m=document.getElementById(id);if(m)m.classList.remove('open')}
+
+function exportCSV(){
+    const csv=API.exportStudentsCSV();
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='students_'+new Date().toISOString().split('T')[0]+'.csv';a.click();
+    showToast('تم تصدير بيانات الطلاب');
+}
+
+// ========== COURSES PAGE ==========
+function loadCourses(){
+    const courses=API.getAllCourses();
+    const pg=document.getElementById('pg-courses');
+    pg.innerHTML=`
+    <div class="page-header"><h2><i class="fa-solid fa-book-open"></i> إدارة الكورسات (${courses.length})</h2>
+    <div class="header-actions"><button class="btn-admin btn-primary" onclick="showAddCourse()"><i class="fa-solid fa-plus"></i> إضافة كورس</button></div></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>العنوان</th><th>المرحلة</th><th>التصنيف</th><th>السعر</th><th>المشتركين</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="courseBody"></tbody></table></div>`;
+    const body=document.getElementById('courseBody');
+    body.innerHTML=courses.map(c=>`<tr>
+        <td>${c.id}</td><td><b>${c.title}</b></td><td>${c.grade}</td><td>${c.category}</td>
+        <td>${c.price===0?'<span class="status-badge st-free">مجاني</span>':c.price+' ج.م'}</td>
+        <td>${c.subscribersCount}</td>
+        <td><span class="status-badge ${c.status==='visible'?'st-active':'st-inactive'}">${c.status==='visible'?'ظاهر':'مخفي'}</span></td>
+        <td><div class="table-actions">
+            <button class="ta-btn" title="تعديل" onclick="editCourse(${c.id})"><i class="fa-solid fa-pen"></i></button>
+            <button class="ta-btn ta-danger" title="حذف" onclick="delCourse(${c.id})"><i class="fa-solid fa-trash"></i></button>
+        </div></td></tr>`).join('');
+}
+
+function showAddCourse(){
+    let modal=document.getElementById('courseModal');
+    if(!modal){modal=document.createElement('div');modal.id='courseModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-plus-circle"></i> إضافة كورس جديد</h3>
+        <div class="form-group"><label>عنوان الكورس</label><input id="crsTitle" placeholder="مثال: أولى ثانوي - ترم 2"></div>
+        <div class="form-row">
+            <div class="form-group"><label>المرحلة</label><select id="crsGrade"><option>كل المراحل</option><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select></div>
+            <div class="form-group"><label>التصنيف</label><select id="crsCat"><option value="stages">مراحل دراسية</option><option value="foundation">تأسيس</option><option value="unit_review">مراجعة يونت</option><option value="final_review">مراجعة نهائية</option></select></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>السعر (ج.م)</label><input type="number" id="crsPrice" value="0"></div>
+            <div class="form-group"><label>لون الكارت</label><input type="color" id="crsColor" value="#4facfe"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>تاريخ البداية</label><input type="date" id="crsStart"></div>
+            <div class="form-group"><label>تاريخ النهاية</label><input type="date" id="crsEnd"></div>
+        </div>
+        <div class="form-group"><label>رابط الصورة</label><input id="crsImg" placeholder="https://..."></div>
+        <div class="form-group"><label>الوصف</label><textarea id="crsDesc" placeholder="وصف الكورس..."></textarea></div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="saveCourse()"><i class="fa-solid fa-check"></i> حفظ</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('courseModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function saveCourse(){
+    const title=document.getElementById('crsTitle').value;
+    if(!title){showToast('أدخل عنوان الكورس!','error');return}
+    API.createCourse({title,grade:document.getElementById('crsGrade').value,category:document.getElementById('crsCat').value,price:parseInt(document.getElementById('crsPrice').value)||0,cardColor:document.getElementById('crsColor').value,startDate:document.getElementById('crsStart').value,endDate:document.getElementById('crsEnd').value,imageUrl:document.getElementById('crsImg').value,description:document.getElementById('crsDesc').value});
+    closeModal('courseModal');showToast('تم إضافة الكورس بنجاح');loadCourses();
+}
+
+function editCourse(id){
+    const c=API.getCourse(id);if(!c)return;
+    let modal=document.getElementById('courseModal');
+    if(!modal){modal=document.createElement('div');modal.id='courseModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-pen"></i> تعديل: ${c.title}</h3>
+        <div class="form-group"><label>العنوان</label><input id="edCrsTitle" value="${c.title}"></div>
+        <div class="form-row">
+            <div class="form-group"><label>السعر</label><input type="number" id="edCrsPrice" value="${c.price}"></div>
+            <div class="form-group"><label>الحالة</label><select id="edCrsStatus"><option value="visible" ${c.status==='visible'?'selected':''}>ظاهر</option><option value="hidden" ${c.status==='hidden'?'selected':''}>مخفي</option></select></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>تاريخ البداية</label><input type="date" id="edCrsStart" value="${c.startDate||''}"></div>
+            <div class="form-group"><label>تاريخ النهاية</label><input type="date" id="edCrsEnd" value="${c.endDate||''}"></div>
+        </div>
+        <div class="form-group"><label>الوصف</label><textarea id="edCrsDesc">${c.description||''}</textarea></div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="saveEditCourse(${id})"><i class="fa-solid fa-check"></i> حفظ</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('courseModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function saveEditCourse(id){
+    API.updateCourse(id,{title:document.getElementById('edCrsTitle').value,price:parseInt(document.getElementById('edCrsPrice').value)||0,status:document.getElementById('edCrsStatus').value,startDate:document.getElementById('edCrsStart').value,endDate:document.getElementById('edCrsEnd').value,description:document.getElementById('edCrsDesc').value});
+    closeModal('courseModal');showToast('تم تعديل الكورس');loadCourses();
+}
+
+function delCourse(id){if(confirm('حذف هذا الكورس؟')){API.deleteCourse(id);showToast('تم حذف الكورس');loadCourses()}}
+
+// ========== CONTENT PAGE ==========
+function loadContent(){
+    const courses=API.getAllCourses();
+    const pg=document.getElementById('pg-content');
+    pg.innerHTML=`
+    <div class="page-header"><h2><i class="fa-solid fa-video"></i> إدارة المحتوى</h2></div>
+    <div class="filters-bar">
+        <select class="filter-select" id="contentCourse" onchange="loadContentForCourse()"><option value="">اختر كورس</option>${courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select>
+        <button class="btn-admin btn-primary" onclick="showAddUnit()"><i class="fa-solid fa-folder-plus"></i> إضافة وحدة</button>
+        <button class="btn-admin btn-success" onclick="showAddLesson()"><i class="fa-solid fa-plus"></i> إضافة درس</button>
+    </div>
+    <div id="contentArea"><div class="empty-state"><i class="fa-solid fa-folder-open"></i><h3>اختر كورس لعرض المحتوى</h3></div></div>`;
+}
+
+function loadContentForCourse(){
+    const courseId=parseInt(document.getElementById('contentCourse').value);
+    const area=document.getElementById('contentArea');
+    if(!courseId){area.innerHTML='<div class="empty-state"><i class="fa-solid fa-folder-open"></i><h3>اختر كورس</h3></div>';return}
+    const units=API.getUnitsForCourse(courseId);
+    if(units.length===0){area.innerHTML='<div class="empty-state"><i class="fa-solid fa-box-open"></i><h3>لا توجد وحدات</h3><p>أضف وحدة جديدة من الزر أعلاه</p></div>';return}
+    area.innerHTML=units.map(u=>{
+        const lessons=API.getLessonsForUnit(u.id);
+        return`<div style="background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:var(--shd)">
+            <h4 style="color:var(--txt);margin-bottom:12px;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-folder" style="color:var(--blue)"></i> ${u.title}</h4>
+            ${lessons.length===0?'<p style="color:var(--txt2);font-size:.85rem">لا توجد دروس</p>':
+            lessons.map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--brd);border-radius:10px;margin-bottom:6px;background:var(--bg)">
+                <div style="display:flex;align-items:center;gap:8px">
+                    <i class="fa-solid fa-${l.type==='video'?'play-circle':'file-pdf'}" style="color:${l.type==='video'?'#4facfe':'#ef4444'}"></i>
+                    <span style="font-size:.85rem">${l.title}</span>
+                    ${l.isLocked?'<i class="fa-solid fa-lock" style="color:#f59e0b;font-size:.7rem"></i>':''}
+                </div>
+                <span style="font-size:.75rem;color:var(--txt2)">${l.duration||'-'}</span>
+            </div>`).join('')}
+        </div>`;
+    }).join('');
+}
+
+function showAddUnit(){
+    const courseId=document.getElementById('contentCourse')?.value;
+    if(!courseId){showToast('اختر كورس أولاً!','error');return}
+    const title=prompt('اسم الوحدة:');
+    if(!title)return;
+    API.createUnit({courseId:parseInt(courseId),title});
+    showToast('تم إضافة الوحدة');loadContentForCourse();
+}
+
+function showAddLesson(){
+    const courseId=parseInt(document.getElementById('contentCourse')?.value);
+    if(!courseId){showToast('اختر كورس أولاً!','error');return}
+    const units=API.getUnitsForCourse(courseId);
+    if(units.length===0){showToast('أضف وحدة أولاً!','error');return}
+
+    let modal=document.getElementById('lessonModal');
+    if(!modal){modal=document.createElement('div');modal.id='lessonModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-plus"></i> إضافة درس جديد</h3>
+        <div class="form-group"><label>الوحدة</label><select id="lesUnit">${units.map(u=>`<option value="${u.id}">${u.title}</option>`).join('')}</select></div>
+        <div class="form-group"><label>عنوان الدرس</label><input id="lesTitle"></div>
+        <div class="form-row">
+            <div class="form-group"><label>النوع</label><select id="lesType"><option value="video">فيديو</option><option value="pdf">PDF</option></select></div>
+            <div class="form-group"><label>المدة</label><input id="lesDur" placeholder="30 دقيقة"></div>
+        </div>
+        <div class="form-group"><label>رابط يوتيوب</label><input id="lesYT" placeholder="https://youtube.com/..."></div>
+        <div class="form-group"><label>رابط Google Drive (PDF)</label><input id="lesDrive" placeholder="https://drive.google.com/..."></div>
+        <div class="form-group"><label>الوصف</label><textarea id="lesDesc"></textarea></div>
+        <div class="form-group"><label><input type="checkbox" id="lesLocked" checked> مغلق (يحتاج اشتراك)</label></div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="saveLesson(${courseId})"><i class="fa-solid fa-check"></i> حفظ</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('lessonModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function saveLesson(courseId){
+    const title=document.getElementById('lesTitle').value;
+    if(!title){showToast('أدخل عنوان الدرس!','error');return}
+    API.createLesson({courseId,unitId:parseInt(document.getElementById('lesUnit').value),title,type:document.getElementById('lesType').value,duration:document.getElementById('lesDur').value,youtubeUrl:document.getElementById('lesYT').value,driveUrl:document.getElementById('lesDrive').value,description:document.getElementById('lesDesc').value,isLocked:document.getElementById('lesLocked').checked});
+    closeModal('lessonModal');showToast('تم إضافة الدرس');loadContentForCourse();
+}
+
+// ========== EXAMS PAGE ==========
+function loadExams(){
+    const exams=API.getAllExams();
+    const courses=API.getAllCourses();
+    const pg=document.getElementById('pg-exams');
+    pg.innerHTML=`
+    <div class="page-header"><h2><i class="fa-solid fa-clipboard-check"></i> إدارة الامتحانات (${exams.length})</h2>
+    <div class="header-actions"><button class="btn-admin btn-primary" onclick="showAddExam()"><i class="fa-solid fa-plus"></i> إضافة امتحان</button></div></div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>العنوان</th><th>النوع</th><th>الكورس</th><th>المدة</th><th>الأسئلة</th><th>البديل</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="examBody"></tbody></table></div>
+    <div style="margin-top:25px"><h3 style="color:var(--txt);margin-bottom:12px"><i class="fa-solid fa-chart-bar" style="color:var(--blue)"></i> نتائج الامتحانات</h3>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>الامتحان</th><th>الطالب</th><th>الدرجة</th><th>صحيح</th><th>خطأ</th><th>لم يحل</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody id="examResBody"></tbody></table></div></div>`;
+
+    // Exams table
+    const examBody=document.getElementById('examBody');
+    examBody.innerHTML=exams.map(e=>{
+        const course=courses.find(c=>c.id===e.courseId);
+        const altCount=e.alternativeQuestions?e.alternativeQuestions.length:0;
+        return`<tr>
+            <td>${e.id}</td><td><b>${e.title}</b></td>
+            <td><span class="status-badge ${e.type==='tasmee'?'st-used':'st-active'}">${e.type==='tasmee'?'تسميع':'امتحان'}</span></td>
+            <td>${course?course.title:'-'}</td><td>${e.duration} د</td><td>${e.questions?e.questions.length:0}</td>
+            <td>${altCount>0?'<span class="status-badge st-used">'+altCount+' سؤال</span>':'<span style="color:var(--txt2)">-</span>'}</td>
+            <td><span class="status-badge st-active">${e.status}</span></td>
+            <td><div class="table-actions">
+                <button class="ta-btn" title="تعديل" onclick="editExam('${e.id}')"><i class="fa-solid fa-pen"></i></button>
+                <button class="ta-btn" title="إضافة سؤال" onclick="showAddQuestion('${e.id}',false)"><i class="fa-solid fa-plus"></i></button>
+                <button class="ta-btn" title="إضافة سؤال بديل" onclick="showAddQuestion('${e.id}',true)"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="ta-btn ta-danger" title="حذف" onclick="delExam('${e.id}')"><i class="fa-solid fa-trash"></i></button>
+            </div></td></tr>`;
+    }).join('');
+
+    // Results table
+    const results=API.getAllExamResults();
+    const resBody=document.getElementById('examResBody');
+    resBody.innerHTML=results.map(r=>{
+        const student=API.getStudent(r.studentId);
+        return`<tr>
+            <td>${r.examId}</td><td>${student?student.name:'#'+r.studentId}</td>
+            <td style="font-weight:800;color:${r.passed?'#22c55e':'#ef4444'}">${r.score}%</td>
+            <td style="color:#22c55e">${r.correct}</td><td style="color:#ef4444">${r.wrong}</td><td>${r.skipped}</td>
+            <td><span class="status-badge ${r.passed?'st-active':'st-inactive'}">${r.passed?'ناجح':'راسب'}</span></td>
+            <td style="font-size:.75rem">${timeAgo(r.date)}</td></tr>`;
+    }).join('');
+}
+
+function showAddExam(){
+    const courses=API.getAllCourses();
+    let modal=document.getElementById('examModal');
+    if(!modal){modal=document.createElement('div');modal.id='examModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-plus-circle"></i> إضافة امتحان جديد</h3>
+        <div class="form-group"><label>العنوان</label><input id="exmTitle" placeholder="امتحان Unit 7"></div>
+        <div class="form-row">
+            <div class="form-group"><label>النوع</label><select id="exmType"><option value="exam">امتحان عادي</option><option value="tasmee">تسميع (مع بديل)</option></select></div>
+            <div class="form-group"><label>الكورس</label><select id="exmCourse">${courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>المدة (دقيقة)</label><input type="number" id="exmDur" value="30"></div>
+            <div class="form-group"><label>محاولات</label><input type="number" id="exmAttempts" value="1"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>الدرجة الكلية</label><input type="number" id="exmTotal" value="20"></div>
+            <div class="form-group"><label>درجة النجاح (%)</label><input type="number" id="exmPass" value="60"></div>
+        </div>
+        <div class="form-group"><label>الوصف</label><textarea id="exmDesc" placeholder="تفاصيل الامتحان..."></textarea></div>
+        <div class="form-group"><label>التعليمات</label><textarea id="exmInstr" placeholder="تعليمات للطالب..."></textarea></div>
+        <h4 style="color:var(--txt);margin:15px 0 10px;font-size:.9rem"><i class="fa-solid fa-chart-bar" style="color:var(--blue)"></i> إحصائيات يدوية (اختياري)</h4>
+        <div class="form-row">
+            <div class="form-group"><label>أقل درجة (%)</label><input type="number" id="exmStMin" placeholder="مثال: 25"></div>
+            <div class="form-group"><label>متوسط الدرجات (%)</label><input type="number" id="exmStAvg" placeholder="مثال: 65"></div>
+        </div>
+        <div class="form-group"><label>أعلى درجة (%)</label><input type="number" id="exmStMax" placeholder="مثال: 98"></div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="saveExam()"><i class="fa-solid fa-check"></i> حفظ</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('examModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function saveExam(){
+    const title=document.getElementById('exmTitle').value;
+    if(!title){showToast('أدخل عنوان الامتحان!','error');return}
+    API.createExam({title,displayName:title,type:document.getElementById('exmType').value,courseId:parseInt(document.getElementById('exmCourse').value),duration:document.getElementById('exmDur').value,attempts:document.getElementById('exmAttempts').value,totalMark:document.getElementById('exmTotal').value,passScore:document.getElementById('exmPass').value,description:document.getElementById('exmDesc').value,instructions:document.getElementById('exmInstr').value,statsMinScore:document.getElementById('exmStMin').value,statsAvgScore:document.getElementById('exmStAvg').value,statsMaxScore:document.getElementById('exmStMax').value});
+    closeModal('examModal');showToast('تم إضافة الامتحان بنجاح');loadExams();
+}
+
+function editExam(examId){
+    const e=API.getExam(examId);if(!e)return;
+    let modal=document.getElementById('examModal');
+    if(!modal){modal=document.createElement('div');modal.id='examModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-pen"></i> تعديل: ${e.title}</h3>
+        <div class="form-group"><label>العنوان</label><input id="edExmTitle" value="${e.title}"></div>
+        <div class="form-row">
+            <div class="form-group"><label>المدة (دقيقة)</label><input type="number" id="edExmDur" value="${e.duration}"></div>
+            <div class="form-group"><label>محاولات</label><input type="number" id="edExmAttempts" value="${e.attempts}"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>الدرجة الكلية</label><input type="number" id="edExmTotal" value="${e.totalMark}"></div>
+            <div class="form-group"><label>درجة النجاح (%)</label><input type="number" id="edExmPass" value="${e.passScore}"></div>
+        </div>
+        <div class="form-group"><label>الوصف</label><textarea id="edExmDesc">${e.description||''}</textarea></div>
+        <h4 style="color:var(--txt);margin:15px 0 10px;font-size:.9rem"><i class="fa-solid fa-chart-bar" style="color:var(--blue)"></i> إحصائيات يدوية</h4>
+        <div class="form-row">
+            <div class="form-group"><label>أقل درجة (%)</label><input type="number" id="edExmStMin" value="${e.statsMinScore||''}"></div>
+            <div class="form-group"><label>متوسط (%)</label><input type="number" id="edExmStAvg" value="${e.statsAvgScore||''}"></div>
+        </div>
+        <div class="form-group"><label>أعلى درجة (%)</label><input type="number" id="edExmStMax" value="${e.statsMaxScore||''}"></div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="saveEditExam('${examId}')"><i class="fa-solid fa-check"></i> حفظ</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('examModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function saveEditExam(examId){
+    API.updateExam(examId,{title:document.getElementById('edExmTitle').value,duration:parseInt(document.getElementById('edExmDur').value),attempts:parseInt(document.getElementById('edExmAttempts').value),totalMark:parseInt(document.getElementById('edExmTotal').value),passScore:parseInt(document.getElementById('edExmPass').value),description:document.getElementById('edExmDesc').value,statsMinScore:document.getElementById('edExmStMin').value,statsAvgScore:document.getElementById('edExmStAvg').value,statsMaxScore:document.getElementById('edExmStMax').value});
+    closeModal('examModal');showToast('تم تعديل الامتحان');loadExams();
+}
+
+function showAddQuestion(examId,isAlt){
+    let modal=document.getElementById('qModal');
+    if(!modal){modal=document.createElement('div');modal.id='qModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    const altLabel=isAlt?'بديل':'أساسي';
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-${isAlt?'shuffle':'plus'}"></i> إضافة سؤال ${altLabel}</h3>
+        <div class="form-group"><label>نص السؤال</label><textarea id="qText" placeholder="اكتب السؤال هنا..."></textarea></div>
+        <div class="form-group"><label>رابط صورة (اختياري)</label><input id="qImg" placeholder="https://..."></div>
+        <div class="form-row">
+            <div class="form-group"><label>A</label><input id="qOptA" placeholder="الخيار الأول"></div>
+            <div class="form-group"><label>B</label><input id="qOptB" placeholder="الخيار الثاني"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>C</label><input id="qOptC" placeholder="الخيار الثالث"></div>
+            <div class="form-group"><label>D</label><input id="qOptD" placeholder="الخيار الرابع"></div>
+        </div>
+        <div class="form-group"><label>الإجابة الصحيحة</label><select id="qAns"><option value="a">A</option><option value="b">B</option><option value="c">C</option><option value="d">D</option></select></div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="saveQuestion('${examId}',${isAlt})"><i class="fa-solid fa-check"></i> حفظ</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('qModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function saveQuestion(examId,isAlt){
+    const text=document.getElementById('qText').value;
+    if(!text){showToast('اكتب نص السؤال!','error');return}
+    API.addQuestionToExam(examId,{text,img:document.getElementById('qImg').value||null,optA:document.getElementById('qOptA').value,optB:document.getElementById('qOptB').value,optC:document.getElementById('qOptC').value,optD:document.getElementById('qOptD').value,correct:document.getElementById('qAns').value},isAlt);
+    closeModal('qModal');showToast(isAlt?'تم إضافة سؤال بديل':'تم إضافة سؤال أساسي');loadExams();
+}
+
+function delExam(id){if(confirm('حذف هذا الامتحان؟')){API.deleteExam(id);showToast('تم حذف الامتحان');loadExams()}}
+
+// ========== CODES PAGE ==========
+function loadCodes(){
+    const codes=API.getAllCodes();
+    const courses=API.getAllCourses();
+    const usedCount=codes.filter(c=>c.isUsed).length;
+    const freeCount=codes.filter(c=>!c.isUsed).length;
+    const pg=document.getElementById('pg-codes');
+    pg.innerHTML=`
+    <div class="page-header"><h2><i class="fa-solid fa-key"></i> إدارة الأكواد (${codes.length})</h2>
+    <div class="header-actions"><button class="btn-admin btn-primary" onclick="showGenCodes()"><i class="fa-solid fa-plus"></i> توليد أكواد</button></div></div>
+    <div class="quick-row">
+        <div class="qk-card"><div class="qk-num">${codes.length}</div><div class="qk-label">إجمالي الأكواد</div></div>
+        <div class="qk-card"><div class="qk-num" style="color:#22c55e">${freeCount}</div><div class="qk-label">متاح</div></div>
+        <div class="qk-card"><div class="qk-num" style="color:#a855f7">${usedCount}</div><div class="qk-label">مستخدم</div></div>
+    </div>
+    <div class="filters-bar">
+        <input class="filter-input" placeholder="🔍 بحث بالكود..." id="codeSearch" oninput="filterCodes()">
+        <select class="filter-select" id="codeStatusFilter" onchange="filterCodes()"><option value="">الكل</option><option value="free">متاح</option><option value="used">مستخدم</option></select>
+        <select class="filter-select" id="codeCourseFilter" onchange="filterCodes()"><option value="">كل الكورسات</option>${courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select>
+    </div>
+    <div class="table-wrap"><table class="admin-table"><thead><tr><th>الكود</th><th>الكورس</th><th>الحالة</th><th>المستخدم</th><th>تاريخ الإنشاء</th><th>ينتهي</th><th>إجراءات</th></tr></thead><tbody id="codeBody"></tbody></table></div>`;
+    renderCodesTable(codes);
+}
+
+function renderCodesTable(codes){
+    const courses=API.getAllCourses();
+    const body=document.getElementById('codeBody');
+    if(!body)return;
+    body.innerHTML=codes.map(c=>{
+        const course=courses.find(co=>co.id===c.courseId);
+        const student=c.usedByStudentId?API.getStudent(c.usedByStudentId):null;
+        return`<tr>
+            <td style="font-family:monospace;font-weight:800;letter-spacing:2px;color:var(--blue)">${c.code}</td>
+            <td>${course?course.title:'-'}</td>
+            <td><span class="status-badge ${c.isUsed?'st-used':'st-free'}">${c.isUsed?'مستخدم':'متاح'}</span></td>
+            <td>${student?student.name:'-'}</td>
+            <td style="font-size:.75rem">${c.createdAt?c.createdAt.split('T')[0]:'-'}</td>
+            <td style="font-size:.75rem">${c.expiresAt||'-'}</td>
+            <td><button class="ta-btn ta-danger" title="حذف" onclick="delCode(${c.id})"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+    }).join('');
+}
+
+function filterCodes(){
+    const search=(document.getElementById('codeSearch').value||'').toUpperCase();
+    const status=document.getElementById('codeStatusFilter').value;
+    const courseId=document.getElementById('codeCourseFilter').value;
+    let codes=API.getAllCodes();
+    if(search)codes=codes.filter(c=>c.code.includes(search));
+    if(status==='free')codes=codes.filter(c=>!c.isUsed);
+    if(status==='used')codes=codes.filter(c=>c.isUsed);
+    if(courseId)codes=codes.filter(c=>c.courseId===parseInt(courseId));
+    renderCodesTable(codes);
+}
+
+function showGenCodes(){
+    const courses=API.getAllCourses();
+    let modal=document.getElementById('codeModal');
+    if(!modal){modal=document.createElement('div');modal.id='codeModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-key"></i> توليد أكواد جديدة</h3>
+        <div class="form-group"><label>الكورس</label><select id="genCourse">${courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}</select></div>
+        <div class="form-group"><label>العدد</label><input type="number" id="genCount" value="10" min="1" max="100"></div>
+        <div class="form-row">
+            <div class="form-group"><label>تاريخ البداية</label><input type="date" id="genStart" value="${new Date().toISOString().split('T')[0]}"></div>
+            <div class="form-group"><label>تاريخ الانتهاء</label><input type="date" id="genExpiry" value="2026-12-31"></div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="generateNewCodes()"><i class="fa-solid fa-wand-magic-sparkles"></i> توليد</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('codeModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function generateNewCodes(){
+    const courseId=parseInt(document.getElementById('genCourse').value);
+    const count=parseInt(document.getElementById('genCount').value)||10;
+    const start=document.getElementById('genStart').value;
+    const expiry=document.getElementById('genExpiry').value;
+    const newCodes=API.generateCodes(courseId,count,start,expiry);
+    closeModal('codeModal');
+    showToast(`تم توليد ${newCodes.length} كود بنجاح`);
+    loadCodes();
+}
+
+function delCode(id){if(confirm('حذف هذا الكود؟')){API.deleteCode(id);showToast('تم حذف الكود');loadCodes()}}
+
+// ========== NOTIFICATIONS PAGE ==========
+function loadNotifications(){
+    const notifs=API.getAllNotifications();
+    const pg=document.getElementById('pg-notifications');
+    pg.innerHTML=`
+    <div class="page-header"><h2><i class="fa-solid fa-bell"></i> الإشعارات (${notifs.length})</h2>
+    <div class="header-actions"><button class="btn-admin btn-primary" onclick="showAddNotif()"><i class="fa-solid fa-plus"></i> إشعار جديد</button></div></div>
+    <div id="notifCards">${notifs.length===0?'<div class="empty-state"><i class="fa-solid fa-bell-slash"></i><h3>لا توجد إشعارات</h3></div>':
+    notifs.map(n=>`<div style="background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:16px;margin-bottom:10px;box-shadow:var(--shd);display:flex;justify-content:space-between;align-items:center">
+        <div><h4 style="color:var(--txt);font-size:.9rem">${n.title}</h4><p style="color:var(--txt2);font-size:.82rem">${n.body}</p><span style="font-size:.72rem;color:var(--txt2)">${n.targetGrade==='all'?'كل الطلاب':n.targetGrade} | ${timeAgo(n.createdAt)}</span></div>
+        <span class="status-badge st-active">${n.type}</span></div>`).join('')}</div>`;
+}
+
+function showAddNotif(){
+    let modal=document.getElementById('notifModal');
+    if(!modal){modal=document.createElement('div');modal.id='notifModal';modal.className='admin-modal';document.body.appendChild(modal)}
+    modal.innerHTML=`<div class="modal-card">
+        <h3><i class="fa-solid fa-bell"></i> إرسال إشعار</h3>
+        <div class="form-group"><label>العنوان</label><input id="notTitle" placeholder="عنوان الإشعار"></div>
+        <div class="form-group"><label>المحتوى</label><textarea id="notBody" placeholder="نص الإشعار..."></textarea></div>
+        <div class="form-row">
+            <div class="form-group"><label>النوع</label><select id="notType"><option value="info">معلومة</option><option value="exam">امتحان</option><option value="warning">تحذير</option><option value="promo">عرض</option></select></div>
+            <div class="form-group"><label>المرحلة</label><select id="notGrade"><option value="all">كل الطلاب</option><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select></div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-admin btn-primary" onclick="sendNotif()"><i class="fa-solid fa-paper-plane"></i> إرسال</button>
+            <button class="btn-admin btn-outline" onclick="closeModal('notifModal')">إلغاء</button>
+        </div></div>`;
+    modal.classList.add('open');
+}
+
+function sendNotif(){
+    const title=document.getElementById('notTitle').value;
+    if(!title){showToast('أدخل العنوان!','error');return}
+    API.createNotification({title,body:document.getElementById('notBody').value,type:document.getElementById('notType').value,targetGrade:document.getElementById('notGrade').value});
+    closeModal('notifModal');showToast('تم إرسال الإشعار');loadNotifications();
+}
+
+// ========== SETTINGS PAGE ==========
+function loadSettings(){
+    const s=API.getSettings();
+    const pg=document.getElementById('pg-settings');
+    pg.innerHTML=`
+    <div class="page-header"><h2><i class="fa-solid fa-gear"></i> إعدادات المنصة</h2></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div style="background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:22px;box-shadow:var(--shd)">
+        <h3 style="color:var(--txt);margin-bottom:15px;font-size:.95rem"><i class="fa-solid fa-shield-halved" style="color:var(--blue)"></i> إعدادات عامة</h3>
+        <div class="form-group"><label>أقصى عدد أجهزة</label><input type="number" id="setMaxDev" value="${s.maxDevices||1}"></div>
+        <div class="form-group"><label>نسبة المشاهدة المطلوبة (%)</label><input type="number" id="setWatchPct" value="${s.requiredWatchPercent||70}"></div>
+        <div class="form-group"><label>رسوم الاسترجاع (%)</label><input type="number" id="setRefundFee" value="${s.refundFeePercent||5}"></div>
+        <div class="form-row">
+            <div class="form-group"><label>أيام الاسترجاع</label><input type="number" id="setRefundDays" value="${s.refundDays||14}"></div>
+            <div class="form-group"><label>أيام الاستبدال</label><input type="number" id="setExchDays" value="${s.exchangeDays||10}"></div>
+        </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:22px;box-shadow:var(--shd)">
+        <h3 style="color:var(--txt);margin-bottom:15px;font-size:.95rem"><i class="fa-solid fa-chart-simple" style="color:var(--blue)"></i> إحصائيات الصفحة الرئيسية</h3>
+        <div class="form-group"><label>عدد الطلاب (+K)</label><input type="number" id="setStatStd" value="${s.stat_students||500}"></div>
+        <div class="form-group"><label>يوتيوب (+K)</label><input type="number" id="setStatYT" value="${s.stat_youtube||505}"></div>
+        <div class="form-group"><label>فيسبوك (+K)</label><input type="number" id="setStatFB" value="${s.stat_facebook||125}"></div>
+    </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:22px;box-shadow:var(--shd);margin-top:20px">
+        <h3 style="color:var(--txt);margin-bottom:15px;font-size:.95rem"><i class="fa-solid fa-link" style="color:var(--blue)"></i> روابط التواصل</h3>
+        <div class="form-row">
+            <div class="form-group"><label>واتساب</label><input id="setWA" value="${s.whatsapp_url||''}"></div>
+            <div class="form-group"><label>فيسبوك</label><input id="setFB" value="${s.facebook_url||''}"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>يوتيوب</label><input id="setYT" value="${s.youtube_url||''}"></div>
+            <div class="form-group"><label>تيك توك</label><input id="setTT" value="${s.tiktok_url||''}"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>إنستجرام</label><input id="setIG" value="${s.instagram_url||''}"></div>
+            <div class="form-group"><label>تليفون 1</label><input id="setPh1" value="${s.phone1||''}"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>تليفون 2</label><input id="setPh2" value="${s.phone2||''}"></div>
+            <div class="form-group"></div>
+        </div>
+        <h4 style="color:var(--txt);margin:15px 0 10px;font-size:.88rem">جروبات تليجرام</h4>
+        <div class="form-row">
+            <div class="form-group"><label>1ث</label><input id="setTG1" value="${s.telegram_1||''}"></div>
+            <div class="form-group"><label>2ث</label><input id="setTG2" value="${s.telegram_2||''}"></div>
+        </div>
+        <div class="form-group"><label>3ث</label><input id="setTG3" value="${s.telegram_3||''}"></div>
+    </div>
+    <button class="btn-admin btn-primary" style="margin-top:20px;padding:12px 35px;font-size:1rem" onclick="saveSettings()"><i class="fa-solid fa-check"></i> حفظ الإعدادات</button>`;
+}
+
+function saveSettings(){
+    API.updateSettings({
+        maxDevices:parseInt(document.getElementById('setMaxDev').value)||1,
+        requiredWatchPercent:parseInt(document.getElementById('setWatchPct').value)||70,
+        refundFeePercent:parseInt(document.getElementById('setRefundFee').value)||5,
+        refundDays:parseInt(document.getElementById('setRefundDays').value)||14,
+        exchangeDays:parseInt(document.getElementById('setExchDays').value)||10,
+        stat_students:parseInt(document.getElementById('setStatStd').value)||500,
+        stat_youtube:parseInt(document.getElementById('setStatYT').value)||505,
+        stat_facebook:parseInt(document.getElementById('setStatFB').value)||125,
+        whatsapp_url:document.getElementById('setWA').value,
+        facebook_url:document.getElementById('setFB').value,
+        youtube_url:document.getElementById('setYT').value,
+        tiktok_url:document.getElementById('setTT').value,
+        instagram_url:document.getElementById('setIG').value,
+        phone1:document.getElementById('setPh1').value,
+        phone2:document.getElementById('setPh2').value,
+        telegram_1:document.getElementById('setTG1').value,
+        telegram_2:document.getElementById('setTG2').value,
+        telegram_3:document.getElementById('setTG3').value
+    });
+    showToast('تم حفظ الإعدادات بنجاح ✅');
+}
+
+// ========== INIT ==========
+loadDashboard();
+</script>
+</body>
+</html>

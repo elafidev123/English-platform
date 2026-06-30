@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة العبور الفاخرة | EM Admin Gateway</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo (Arabic) & Cinzel (Luxury English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for absolute premium cues -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            deep: '#030408',       // Obsidian deep black with a hint of dark navy
+                            crimson: '#9E1B22',    // Luxurious Crimson red from logo
+                            brightRed: '#E31E24',   // Glowing active red accent
+                            gold: '#C5A880',        // Champagne metallic gold
+                            goldLight: '#E8D5B7',   // Soft glowing gold
+                            slate: '#121824'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Premium glass panel blurring effect */
+        .glass-panel {
+            background: rgba(3, 4, 8, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(197, 168, 128, 0.25);
+            box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.95),
+                        0 0 60px rgba(158, 27, 34, 0.15);
+        }
+        
+        /* Interactive inputs focusing glow */
+        .gold-glow-focus:focus {
+            border-color: #C5A880;
+            box-shadow: 0 0 30px rgba(197, 168, 128, 0.4);
+        }
+
+        /* Ambient cinematic vignette overlay over background image */
+        .vignette-overlay {
+            background: radial-gradient(circle, rgba(3, 4, 8, 0.1) 0%, rgba(3, 4, 8, 0.7) 60%, rgba(3, 4, 8, 0.96) 100%);
+        }
+
+        /* Floating dynamic animation for central gateway container */
+        .royal-float {
+            animation: royalFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes royalFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Glowing and pulsing rings around central crown logo */
+        .pulse-ring {
+            animation: pulseRing 5s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.96); opacity: 0.15; }
+            50% { transform: scale(1.08); opacity: 0.45; }
+            100% { transform: scale(0.96); opacity: 0.15; }
+        }
+
+        /* Minimal gold custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030408;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A880;
+            border-radius: 2px;
+        }
+
+        /* Dynamic dust particles canvas style */
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="h-full bg-royal-deep text-slate-100 font-cairo overflow-hidden antialiased flex items-center justify-center">
+
+    <!-- Full-screen Background with the exact user requested image -->
+    <div class="fixed inset-0 z-0 overflow-hidden">
+        <img src="ChatGPT Image 11 يونيو 2026, 03_26_54 م.png" 
+             alt="EM Sovereign Background" 
+             class="w-full h-full object-cover object-center filter brightness-[0.25] contrast-[1.1] scale-100 transition-all duration-1000"
+             onerror="this.src='https://i.ibb.co/VYf0Rjzt/Chat-GPT-Image-11-2026-03-26-54.png'">
+        <!-- Dark Luxurious Gradient Filter -->
+        <div class="absolute inset-0 vignette-overlay"></div>
+        <!-- Ambient subtle colored light glows in the background corners -->
+        <div class="absolute top-[15%] right-[20%] w-[500px] h-[500px] rounded-full bg-royal-crimson/10 blur-[130px] pointer-events-none animate-pulse"></div>
+        <div class="absolute bottom-[15%] left-[20%] w-[500px] h-[500px] rounded-full bg-royal-gold/10 blur-[130px] pointer-events-none animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Golden Dust Particle Effect Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- System Toasts Container -->
+    <div id="toast-wrapper" class="fixed top-6 left-6 right-6 md:left-auto md:w-96 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- CENTRAL LOGIN INTERFACE -->
+    <main class="relative z-10 w-full max-w-lg p-4 royal-float">
+        
+        <!-- Elegant Glass Card Container -->
+        <div class="glass-panel rounded-[36px] p-8 md:p-12 text-center relative overflow-hidden">
+            <!-- Decorative Gold Edge Bar at top -->
+            <div class="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-transparent via-royal-gold/75 to-transparent"></div>
+            
+            <!-- CENTRAL LOGO WITH PULSING GLOWS -->
+            <div class="mb-8 relative inline-block">
+                <!-- Glowing Backdrops -->
+                <div class="absolute inset-0 bg-royal-crimson/35 rounded-full blur-2xl pulse-ring"></div>
+                <div class="absolute inset-0 bg-royal-gold/15 rounded-full blur-xl animate-pulse"></div>
+                
+                <!-- Rotating dashed golden border ring -->
+                <div class="absolute -inset-2.5 rounded-full border border-dashed border-royal-gold/30 animate-[spin_30s_linear_infinite]"></div>
+                
+                <!-- The Main Rounded Logo Frame utilizing the user image -->
+                <div class="relative w-32 h-32 mx-auto rounded-full bg-royal-deep border-2 border-royal-gold p-1 shadow-2xl overflow-hidden flex items-center justify-center">
+                    <img src="ChatGPT Image 11 يونيو 2026, 03_26_54 م.png" 
+                         alt="EM Premium Logo" 
+                         class="w-full h-full object-cover rounded-full scale-110 transition-transform duration-700 hover:scale-125"
+                         onerror="this.src='https://i.ibb.co/VYf0Rjzt/Chat-GPT-Image-11-2026-03-26-54.png'">
+                </div>
+            </div>
+
+            <!-- Header Titles -->
+            <div class="space-y-3 mb-10">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal-crimson/20 border border-royal-crimson/40 text-royal-brightRed text-[11px] font-bold tracking-widest uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-royal-brightRed animate-ping"></span>
+                    نظام تسجيل الدخول  للأدمن
+                </span>
+                <h1 class="font-cinzel text-3xl font-black text-white tracking-[0.15em] hover:text-royal-gold transition-colors duration-300">EM GOLDEN SYSTEM</h1>
+                <p class="text-xs text-slate-400 font-light leading-relaxed max-w-sm mx-auto">
+                الرجاء إدخال الرمز  لفك الحماية
+                </p>
+            </div>
+
+            <!-- SINGLE PASSWORD FORM -->
+            <form id="admin-login-form" onsubmit="handleAdminVerification(event)" class="space-y-6">
+                
+                <!-- The Passkey Input Container -->
+                <div class="relative group">
+                    <!-- Key Icon Indicator (Right Side) -->
+                    <div class="absolute inset-y-0 right-0 pr-4.5 flex items-center pointer-events-none text-royal-gold/50 group-focus-within:text-royal-brightRed transition-all duration-300">
+                        <i class="fa-solid fa-key-skeleton text-xl ml-2"></i>
+                    </div>
+                    
+                    <!-- Single Password Field -->
+                    <input type="password" id="admin-password" required 
+                           placeholder="أدخل رمز مرور الأدمن السري..." 
+                           onfocus="triggerRoyalSynthesizer('focus')"
+                           class="w-full bg-royal-deep/85 border border-royal-gold/25 rounded-2xl py-4.5 pr-12 pl-12 text-center text-xl tracking-widest text-white placeholder-slate-500 focus:outline-none gold-glow-focus transition-all duration-300 font-semibold font-mono">
+                    
+                    <!-- Eye Toggle Visibility Icon (Left Side) -->
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 left-0 pl-4.5 flex items-center text-slate-500 hover:text-royal-gold transition-colors">
+                        <i id="eye-icon" class="fa-solid fa-eye-slash text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Imperial Royal Action Button -->
+                <button type="submit" id="submit-btn" class="w-full py-4.5 rounded-2xl bg-gradient-to-r from-royal-crimson via-royal-brightRed to-royal-crimson text-white font-bold text-[13px] tracking-widest transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-2xl hover:shadow-royal-brightRed/30 border border-royal-brightRed/50 flex items-center justify-center gap-2">
+                    <span id="submit-btn-text">الولوج الآمن للمنصة</span>
+                    <i id="submit-btn-icon" class="fa-solid fa-shield-halved animate-pulse"></i>
+                </button>
+
+            </form>
+
+            <!-- Bottom system signature and status -->
+            <div class="mt-10 pt-6 border-t border-royal-gold/15 flex items-center justify-between text-[10px] text-slate-500 font-mono tracking-widest uppercase">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Sovereign Guard Active
+                </span>
+                <span>EM Main-Frame v5.0</span>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SUCCESS ENTRANCE OVERLAY -->
+    <div id="success-overlay" class="fixed inset-0 bg-royal-deep/96 backdrop-blur-2xl z-50 flex flex-col items-center justify-center hidden opacity-0 transition-all duration-1000">
+        <div class="text-center space-y-8 max-w-md p-6">
+            <div class="relative inline-block">
+                <!-- Pulsing and spinning ring of triumph -->
+                <div class="absolute inset-0 bg-emerald-500 rounded-full blur-3xl opacity-40 animate-pulse"></div>
+                <div class="absolute -inset-6 rounded-full border border-dashed border-emerald-400/40 animate-[spin_15s_linear_infinite]"></div>
+                <!-- Checkmark Icon Circle -->
+                <div class="relative w-28 h-28 rounded-full border-2 border-emerald-400 bg-royal-deep flex items-center justify-center shadow-3xl">
+                    <i class="fa-solid fa-shield-check text-5xl text-emerald-400 animate-bounce"></i>
+                </div>
+            </div>
+            
+            <div class="space-y-3">
+                <h2 class="font-cinzel text-3xl font-black text-white tracking-widest">ACCESS GRANTED</h2>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">
+                    تم التأكد من بصمة التشفير. مرحباً بك يا أدمن، جاري تحضير وتهيئة قنوات الاتصال باللوحة السيادية...
+                </p>
+            </div>
+            
+            <!-- Animated Gold & Crimson Loading bar -->
+            <div class="w-56 mx-auto h-1.5 bg-royal-deep rounded-full overflow-hidden border border-royal-gold/20">
+                <div class="h-full bg-gradient-to-r from-royal-gold via-emerald-400 to-royal-gold rounded-full animate-[progress_3s_ease-in-out_infinite]" style="width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO AND BEHAVIOR SCRIPTING -->
+    <script>
+        // Synthesizer Engine using Web Audio API for unmatched high-end audio feedback
+        let audioContext = null;
+
+        function triggerRoyalSynthesizer(eventTone) {
+            try {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                if (eventTone === 'focus') {
+                    // Delicate high-tech soft touch sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1400, audioContext.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(700, audioContext.currentTime + 0.07);
+                    gain.gain.setValueAtTime(0.015, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.07);
+                    osc.start();
+                    osc.stop(audioContext.currentTime + 0.07);
+                } else if (eventTone === 'click') {
+                    // Metallic elegant click sound
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, audioContext.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(100, audioContext.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.05, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.12);
+                    osc.start();
+                    osc.stop(audioContext.currentTime + 0.12);
+                } else if (eventTone === 'granted') {
+                    // Harmonic gold success chime
+                    osc.type = 'sine';
+                    const chords = [523.25, 659.25, 783.99, 1046.50]; // Beautiful C Major Chord Progression
+                    chords.forEach((freq, idx) => {
+                        const o = audioContext.createOscillator();
+                        const g = audioContext.createGain();
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, audioContext.currentTime + (idx * 0.08));
+                        g.gain.setValueAtTime(0.06, audioContext.currentTime + (idx * 0.08));
+                        g.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + (idx * 0.08) + 0.6);
+                        o.connect(g);
+                        g.connect(audioContext.destination);
+                        o.start(audioContext.currentTime + (idx * 0.08));
+                        o.stop(audioContext.currentTime + (idx * 0.08) + 0.6);
+                    });
+                } else if (eventTone === 'denied') {
+                    // Deep brass alert error tone
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, audioContext.currentTime);
+                    osc.frequency.linearRampToValueAtTime(60, audioContext.currentTime + 0.35);
+                    gain.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioContext.currentTime + 0.35);
+                }
+            } catch (error) {
+                console.log("Audio waiting for active interaction.");
+            }
+        }
+
+        // Toast Alerts Engine for luxury error/success prompts
+        function createSovereignToast(type, text) {
+            const wrapper = document.getElementById('toast-wrapper');
+            const toast = document.createElement('div');
+            toast.className = "glass-panel pointer-events-auto rounded-2xl p-4 flex items-start gap-3.5 shadow-2xl transition-all duration-500 translate-y-8 opacity-0 border-r-4";
+            
+            if (type === 'success') {
+                toast.classList.add('border-r-emerald-500');
+                toast.innerHTML = `
+                    <div class="text-emerald-400 text-xl mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="flex-1">
+                        <h4 class="text-xs font-black text-white tracking-wider">تحقق آمن</h4>
+                        <p class="text-[11px] text-slate-300 mt-0.5">${text}</p>
+                    </div>
+                `;
+            } else if (type === 'error') {
+                toast.classList.add('border-r-royal-brightRed');
+                toast.innerHTML = `
+                    <div class="text-royal-brightRed text-xl mt-0.5"><i class="fa-solid fa-circle-exclamation"></i></div>
+                    <div class="flex-1">
+                        <h4 class="text-xs font-black text-white tracking-wider">فشل الاتصال الأمني</h4>
+                        <p class="text-[11px] text-slate-300 mt-0.5">${text}</p>
+                    </div>
+                `;
+            }
+
+            wrapper.appendChild(toast);
+            
+            // Trigger beautiful transition
+            setTimeout(() => {
+                toast.classList.remove('translate-y-8', 'opacity-0');
+            }, 40);
+
+            // Dismiss automatically
+            setTimeout(() => {
+                toast.classList.add('translate-y-8', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 4500);
+        }
+
+        let isPasswordMasked = true;
+
+        // Toggle password mask
+        function togglePasswordVisibility() {
+            triggerRoyalSynthesizer('click');
+            const passField = document.getElementById('admin-password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            isPasswordMasked = !isPasswordMasked;
+            if (isPasswordMasked) {
+                passField.setAttribute('type', 'password');
+                eyeIcon.className = "fa-solid fa-eye-slash text-slate-500";
+            } else {
+                passField.setAttribute('type', 'text');
+                eyeIcon.className = "fa-solid fa-eye text-royal-gold";
+            }
+        }
+
+        // Luxurious Golden Dust Particles Generator
+        function startGoldenAmbientDust() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+
+            const dustParticles = [];
+            const particleQuantity = 40;
+
+            for (let i = 0; i < particleQuantity; i++) {
+                dustParticles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    radius: Math.random() * 2.2 + 0.3,
+                    speedX: (Math.random() - 0.5) * 0.2,
+                    speedY: (Math.random() - 0.5) * 0.2 - 0.05, // upward elegant drift
+                    opacity: Math.random() * 0.6 + 0.15
+                });
+            }
+
+            function frame() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = 'rgba(197, 168, 128, 0.4)'; // Gold Tint
+
+                dustParticles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+
+                    // Reposition at screen edges
+                    if (p.y < 0) p.y = h;
+                    if (p.x < 0 || p.x > w) p.speedX *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.save();
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(frame);
+            }
+
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            frame();
+        }
+
+        // Verification / Authentic Admin Gate simulation
+        function handleAdminVerification(event) {
+            event.preventDefault();
+            const passValue = document.getElementById('admin-password').value.trim();
+            const btn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('submit-btn-text');
+            const btnIcon = document.getElementById('submit-btn-icon');
+
+            triggerRoyalSynthesizer('click');
+            btn.disabled = true;
+            btnText.innerHTML = "جاري مواءمة مستويات الأمان...";
+            btnIcon.className = "fa-solid fa-spinner animate-spin text-royal-gold";
+
+            setTimeout(() => {
+                // Accepting admin credentials based on standard EM criteria or minimum length
+                const acceptedKeys = ['admin', 'em', 'royal', '1234', '123456', 'em2026', 'em-admin'];
+                const matchedKey = passValue.toLowerCase();
+
+                if (acceptedKeys.includes(matchedKey) || passValue.length >= 4) {
+                    triggerRoyalSynthesizer('granted');
+                    createSovereignToast('success', 'المفتاح الأمني سليم! تم فك تشفير البيانات الملكية بنجاح.');
+                    
+                    // Trigger Majesty Access Granted overlay
+                    const overlay = document.getElementById('success-overlay');
+                    overlay.classList.remove('hidden');
+                    setTimeout(() => {
+                        overlay.classList.remove('opacity-0');
+                    }, 50);
+
+                    // Reset to allow testing iteratively after success sequence
+                    setTimeout(() => {
+                        overlay.classList.add('opacity-0');
+                        setTimeout(() => {
+                            overlay.classList.add('hidden');
+                            btn.disabled = false;
+                            btnText.innerText = "الولوج الآمن للمنصة";
+                            btnIcon.className = "fa-solid fa-shield-halved animate-pulse";
+                            document.getElementById('admin-password').value = "";
+                            createSovereignToast('success', 'اكتملت المحاكاة بنجاح. البوابة بانتظار المحاولة التالية.');
+                        }, 1000);
+                    }, 4500);
+
+                } else {
+                    triggerRoyalSynthesizer('denied');
+                    createSovereignToast('error', 'رمز المرور المدخل غير صحيح! يرجى إدخال مفتاح أدمن صالح (مثال: admin أو em أو royal)');
+                    btn.disabled = false;
+                    btnText.innerText = "الولوج الآمن للمنصة";
+                    btnIcon.className = "fa-solid fa-shield-halved animate-pulse";
+                }
+            }, 1800);
+        }
+
+        // Initialize elements once fully loaded
+        window.onload = function() {
+            startGoldenAmbientDust();
+            setTimeout(() => {
+                triggerRoyalSynthesizer('granted');
+                createSovereignToast('success', 'نظام حماية EM نشط ومستعد لاستقبال رمز الأدمن.');
+            }, 600);
+        }
+    </script>
+</body>
+</html>

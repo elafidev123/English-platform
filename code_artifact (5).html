@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Eman Mamdouh | المنصة التعليمية</title>
+    <!-- خطوط جوجل: خطوط عربية، وخطوط التوقيع الفخمة للغة الإنجليزية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        :root{
+            --main: rgb(26, 42, 108); 
+            --blue: #4facfe; 
+            --grad: linear-gradient(135deg, #1a2a6c, #4f8cff);
+            --tr: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* حركة انسيابية جداً */
+            --bg: #fdfdfc; 
+            --bg2: #f4f4f0; 
+            --txt: #1e293b; 
+            --txt2: #64748b; 
+            --brd: #e8e8e0; 
+            --card: rgba(255, 255, 255, 0.85); 
+            --shd: 0 15px 40px rgba(0,0,0,.05); 
+            --nav: rgba(255,255,255,.95);
+            --luxury-glow: 0 20px 50px rgba(79, 172, 254, 0.15);
+            --card-border: rgba(26, 42, 108, 0.1);
+        }
+        
+        /* وضع داكن فخم جداً */
+        [data-theme="dark"]{
+            --bg: #080c16; 
+            --bg2: #0d1323; 
+            --txt: #f1f5f9; 
+            --txt2: #94a3b8; 
+            --brd: #1e293b; 
+            --card: rgba(15, 23, 42, 0.85); 
+            --shd: 0 15px 40px rgba(0,0,0,.4); 
+            --nav: rgba(8, 12, 22, 0.95);
+            --luxury-glow: 0 20px 50px rgba(79, 172, 254, 0.1);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        /* انتقال ناعم جداً بين الوضع الداكن والفاتح */
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',sans-serif}
+        body{
+            background: var(--bg); 
+            color: var(--txt); 
+            overflow-x: hidden; 
+            scroll-behavior: smooth; 
+            transition: background-color 0.6s ease, color 0.6s ease; /* انتقال سينمائي */
+            position: relative;
+        }
+
+        /* خط التوقيع الفخم للمس */
+        .signature-font {
+            font-family: 'Great Vibes', 'Dancing Script', cursive !important;
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        .reveal{opacity:0;transform:translateY(40px);transition:var(--tr)}.reveal.active{opacity:1;transform:translateY(0)}
+
+        .navbar{position:fixed;top:0;width:100%;z-index:1000;background:var(--nav);backdrop-filter:blur(20px);padding:12px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 5px 25px rgba(0,0,0,.05);transition:background 0.6s ease, border-bottom 0.6s ease; border-bottom: 2px solid var(--brd);}
+        [data-theme="dark"] .navbar { border-bottom: 2px solid rgba(255,255,255,0.08); }
+
+        /* اللوجو التفاعلي الفخم EM المحدث من صورتك المرجعية الحقيقية */
+        .nav-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--tr);
+        }
+        .nav-logo-container:hover { transform: scale(1.05); }
+        
+        .nav-logo-img {
+            height: 60px; /* المقاسات الدقيقة لسطح المكتب */
+            width: auto;
+            border-radius: 0;
+            object-fit: contain;
+            /* تحويط كحلي ملكي ذكي في الإضاءة البيضاء لإظهار حرف M والتاج بوضوح تام */
+            filter: drop-shadow(0px 0px 1.5px rgba(26, 42, 108, 0.95)) drop-shadow(0px 0px 4px rgba(26, 42, 108, 0.35));
+            transition: var(--tr);
+        }
+        [data-theme="dark"] .nav-logo-img {
+            /* تأثير توهج أزرق ناعم مخصص للوضع الداكن */
+            filter: drop-shadow(0 0 12px rgba(79, 172, 254, 0.45)) !important;
+        }
+        
+        .logo-text{font-size:2rem; transition:transform 0.3s;}
+
+        /* الأزرار العلوية مع برواز محدد وحواف واضحة */
+        .nav-actions{display:flex;gap:10px;align-items:center}
+        .nav-btn{padding:10px 24px;border-radius:200px;font-size:0.9rem;font-weight:700;cursor:pointer;transition:var(--tr);border:2px solid var(--main) !important;display:flex;align-items:center;gap:8px;position:relative;overflow:hidden;}
+        [data-theme="dark"] .nav-btn { border-color: var(--blue) !important; }
+        .nav-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .nav-btn:hover::before { left: 100%; }
+        .nav-btn svg{width:18px;height:18px}
+        
+        .books-btn{background:transparent;color:var(--main);border:2px solid var(--main) !important}
+        [data-theme="dark"] .books-btn{color:#4facfe;border-color:#4facfe !important}
+        .books-btn:hover { background: var(--main); color: #fff; box-shadow: var(--luxury-glow); }
+        [data-theme="dark"] .books-btn:hover { background: rgba(79, 172, 254, 0.1); color: #4facfe; }
+        
+        .subscribe-btn{background:linear-gradient(135deg, #dc2626, #f87171);color:white;border-color:#dc2626 !important;box-shadow:0 10px 20px rgba(220,38,38,0.2)}
+        .subscribe-btn:hover{transform:translateY(-3px);box-shadow:0 15px 25px rgba(220,38,38,0.4); border-color:#f87171 !important;}
+        
+        .login-btn{background:var(--grad);color:white;border-color:var(--main) !important;box-shadow:var(--luxury-glow)}
+        [data-theme="dark"] .login-btn { border-color: var(--blue) !important; }
+        .login-btn:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(26,42,108,0.4)}
+
+        .theme-switch{background:#e2e8f0;border:2px solid var(--main) !important;width:75px;height:38px;border-radius:50px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:4px;transition:var(--tr);position:relative}
+        [data-theme="dark"] .theme-switch{background:#1e293b; border-color: var(--blue) !important; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);}
+        .switch-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+        .sun-icon-btn{color:#f59e0b}
+        .moon-icon-btn{color:#94a3b8}
+        .switch-thumb{position:absolute;width:32px;height:32px;background:#fff;border-radius:50%;top:1px;left:2px;transition:transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);box-shadow:0 4px 10px rgba(0,0,0,0.2)}
+        [data-theme="dark"] .switch-thumb{transform:translateX(35px); background: #0f172a; box-shadow:0 4px 10px rgba(0,0,0,0.5)}
+        .theme-switch svg{width:16px;height:16px;position:relative;z-index:2;pointer-events:none}
+
+        /* ===== STREAMING_CHUNK: Styling the Big Ben Hero Column... ===== */
+        .big-ben-hero-container {
+            position: absolute;
+            bottom: 0;
+            left: 2%;
+            height: 95%;
+            max-height: 750px;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0;
+            transform: translateY(180px) scale(0.85);
+            animation: bigBenEntrance 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            will-change: transform, opacity;
+        }
+        
+        .big-ben-hero-img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.28));
+        }
+
+        /* تحويل فلتر الإضاءة لبرج الهيرو في الوضع الداكن */
+        [data-theme="dark"] .big-ben-hero-img {
+            filter: invert(0.95) brightness(0.85) contrast(1.4) drop-shadow(0 0 18px rgba(79, 172, 254, 0.45)) !important;
+        }
+
+        /* أنيميشن دخول البرج السينمائي فائق المرونة */
+        @keyframes bigBenEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(180px) scale(0.85);
+            }
+            100% {
+                opacity: 0.85;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* تجاوب البرج وتناسقه بالهيرو للأجهزة اللوحية والمحمول */
+        @media(max-width: 1024px) {
+            .big-ben-hero-container {
+                left: 1%;
+                height: 80%;
+            }
+        }
+        @media(max-width: 768px) {
+            .big-ben-hero-container {
+                left: 0;
+                height: 65%;
+                opacity: 0.45;
+            }
+            @keyframes bigBenEntrance {
+                0% {
+                    opacity: 0;
+                    transform: translateY(100px) scale(0.9);
+                }
+                100% {
+                    opacity: 0.45;
+                    transform: translateY(0) scale(1);
+                }
+            }
+        }
+
+        /* ===== تقليص هوامش الهيرو العلوية لرفع الصفحة والمستويات لأعلى بصورة فخمة ===== */
+        .hero-new{padding: 95px 8% 40px; margin-bottom: 20px; position: relative; z-index: 2; overflow: hidden;}
+        .hero-two-columns{display:flex;align-items:center;justify-content:space-between;gap:3rem;max-width:1400px;margin:0 auto;position: relative; z-index: 2; flex-wrap:wrap;}
+        
+        /* دمج الحشوة اليسارية لإبعاد النصوص تماماً وبشكل احترافي ومستقر عن عمود بيج بن */
+        .center-content{
+            flex:1.2;
+            text-align:right;
+            min-width:320px;
+            position: relative;
+            z-index: 3;
+            padding-left: 110px; /* ضمان إبعاد تام ومطلق لعنوان ENGLISH PLATFORM عن البرج الشاهق */
+        }
+        
+        .main-headline{font-size:clamp(2.5rem, 5.5vw, 4rem);font-weight:800;margin-bottom:1.2rem;letter-spacing:-0.5px;line-height:1.2; font-family:'Inter','Poppins',system-ui,sans-serif;}
+        .english-word{color:var(--main)} [data-theme="dark"] .english-word{color:#e2e8f0}
+        .platform-word{color:#dc2626; background: -webkit-linear-gradient(#f87171, #dc2626); -webkit-background-clip: text; -webkit-text-fill-color: transparent;} 
+        
+        .subhead-ar{font-size:1.35rem;color:var(--txt2);font-weight:500;margin-bottom:2.5rem;line-height:1.8}
+        
+        /* أزرار مبروزة وحواف صلبة واضحة */
+        .start-journey-btn{background:linear-gradient(135deg, #dc2626, #b91c1c);border:2px solid #b91c1c !important;padding:16px 48px;border-radius:50px;color:white;font-weight:800;font-size:1.15rem;display:inline-flex;align-items:center;gap:12px;cursor:pointer;transition:var(--tr);margin-bottom:2.5rem;box-shadow:0 15px 30px rgba(220,38,38,0.3);position: relative; overflow: hidden;}
+        .start-journey-btn::after {content: '';position: absolute;top: -50%;left: -50%;width: 200%;height: 200%;background: rgba(255,255,255,0.2);transform: rotate(45deg);transition: var(--tr);opacity: 0;}
+        .start-journey-btn:hover::after {opacity: 1; transform: rotate(45deg) translate(50%, 50%);}
+        .start-journey-btn:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 20px 40px rgba(220,38,38,0.4); border-color: #dc2626 !important;}
+        
+        .teacher-section-new{text-align:right;margin-top:1rem;margin-bottom:2rem;}
+        .teacher-name-new{color:var(--main); margin-bottom:0.25rem; font-size: 3.5rem; text-shadow: 0 5px 15px rgba(0,0,0,0.05);}
+        [data-theme="dark"] .teacher-name-new{color:#4facfe; text-shadow: 0 5px 20px rgba(79, 172, 254, 0.3);}
+
+        /* Professional Teacher Showcase Area */
+        .right-image-area {
+            flex: 1;
+            min-width: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* رفع ارتفاع الصورة الشخصية لتبدو متناسقة مع إزاحة الهيرو لأعلى */
+        .showcase-avatar-wrapper {
+            position: relative;
+            width: 380px;
+            height: 480px;
+            margin-top: -30px; /* إزاحة للأعلى لإلغاء أي فراغ منخفض */
+            border-radius: 40px;
+            border: 2px dashed var(--main);
+            background: rgba(26, 42, 108, 0.02);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            transition: var(--tr);
+            box-shadow: var(--shd);
+            animation: teacherFloat 6s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .showcase-avatar-wrapper {
+            border-color: var(--blue);
+            background: rgba(79, 172, 254, 0.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        /* توهج أزرق ناعم وجميل خلف الشوكيز */
+        .showcase-blue-glow {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(15px);
+            pointer-events: none;
+        }
+
+        .showcase-avatar-wrapper:hover {
+            border-style: solid;
+            border-color: var(--blue);
+            box-shadow: var(--luxury-glow);
+            transform: scale(1.02);
+        }
+
+        /* مساحة فارغة نظيفة مخصصة لاستقبال الصور مستقبلاً */
+        .img-upload-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--txt2);
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: var(--tr);
+            position: relative;
+            background: transparent;
+        }
+        
+        .img-upload-placeholder img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+            z-index: 5;
+        }
+
+        @keyframes teacherFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ===== Building stats and main platform feature cards... ===== */
+        .stats-bar{
+            display:flex;justify-content:space-around;
+            background:var(--card);padding:40px;
+            margin: 50px auto 60px;
+            position:relative;z-index:10;border-radius:30px;width:85%;
+            box-shadow:var(--shd);border:2px solid var(--main);
+            backdrop-filter: blur(15px);
+            transition:var(--tr);
+        }
+        [data-theme="dark"] .stats-bar { border-color: var(--blue); }
+        .stats-bar:hover { transform: translateY(-5px); box-shadow: var(--luxury-glow); border-color: var(--blue); }
+        .stat-item {text-align:center; transition: var(--tr);}
+        .stat-item:hover { transform: scale(1.1); }
+        .stat-item h2{font-size:2.2rem;color:var(--main);font-weight:800; margin-bottom: 5px;}
+        [data-theme="dark"] .stat-item h2{color:var(--blue); text-shadow: 0 0 15px rgba(79,172,254,0.4);}
+        .stat-item p { color: var(--txt2); font-weight: 700; font-size: 1.1rem;}
+
+        .section{padding:70px 8%; position: relative; z-index: 2;}
+        .sec-title{text-align:center;font-size:2.5rem;color:var(--main);margin-bottom:50px;font-weight:800;position:relative}
+        [data-theme="dark"] .sec-title{color:#fff;}
+        .sec-title::after{content:"";position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:80px;height:5px;background:var(--grad); border-radius: 10px;}
+
+        .feat-row, .grid-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;max-width:1200px;margin:0 auto}
+        
+        /* تعديل حدود الكروت الفخمة وتجريد الخلفيات */
+        .feat-card, .card-i, .v-card {
+            background: var(--card) !important;
+            backdrop-filter: blur(12px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: var(--tr);
+            border: 2px solid var(--card-border) !important; /* برواز ظاهر وناعم */
+            position:relative;
+            overflow:hidden; 
+            cursor: pointer;
+            box-shadow: var(--shd);
+            z-index: 5; /* رفعه فوق البرج لعدم التداخل */
+        }
+
+        .feat-card:hover, .card-i:hover, .v-card:hover {
+            transform:translateY(-12px);
+            background: var(--card) !important; 
+            border-color: var(--blue) !important;
+            box-shadow: var(--luxury-glow) !important;
+        }
+        
+        .feat-card i, .card-i i, .v-card i{font-size:3rem;color:var(--main);margin-bottom:20px;transition:var(--tr);display:block}
+        [data-theme="dark"] .feat-card i, [data-theme="dark"] .card-i i, [data-theme="dark"] .v-card i{color:var(--blue)}
+        .feat-card:hover i, .card-i:hover i, .v-card:hover i{transform:scale(1.1) translateY(-3px);color:var(--blue);}
+        
+        .feat-card h3, .card-i h3, .v-card h3, .v-card h5 {margin-bottom:12px;color:var(--main);font-size:1.35rem;font-weight:800; transition: var(--tr);}
+        [data-theme="dark"] .feat-card h3, [data-theme="dark"] .card-i h3, [data-theme="dark"] .v-card h3, [data-theme="dark"] .v-card h5{color:#f1f5f9}
+        .feat-card:hover h3, .card-i:hover h3, .v-card:hover h3, .v-card:hover h5 { color: var(--blue); }
+        .feat-card p, .card-i p, .v-card p {color:var(--txt2);font-size:1rem;line-height:1.7}
+
+        .btn-m, .btn-a, .btn-journey {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            white-space: nowrap !important;
+            border: 2px solid var(--main) !important; /* برواز محدد لكل زر */
+            z-index: 6;
+        }
+        [data-theme="dark"] .btn-m, [data-theme="dark"] .btn-a, [data-theme="dark"] .btn-journey {
+            border-color: var(--blue) !important;
+        }
+
+        /* ===== Crafting school stages and CTA interactions... ===== */
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .stage-card {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 2px solid var(--card-border);
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            transition: var(--tr);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        [data-theme="dark"] .stage-card {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .stage-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--luxury-glow);
+            border-color: var(--blue);
+        }
+
+        .stage-img-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: rgba(26, 42, 108, 0.02);
+            border-bottom: 2px solid var(--card-border);
+        }
+
+        .stage-badge {
+            width: 70px;
+            height: 70px;
+            background: var(--card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            position: absolute;
+            top: 215px; 
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            border: 2px solid var(--card-border);
+            transition: var(--tr);
+        }
+
+        [data-theme="dark"] .stage-badge {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .stage-badge i {
+            font-size: 1.7rem;
+            color: var(--main);
+            transition: var(--tr);
+        }
+
+        [data-theme="dark"] .stage-badge i {
+            color: var(--blue);
+        }
+
+        .stage-card:hover .stage-badge {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: var(--luxury-glow);
+            border-color: var(--blue);
+        }
+
+        .stage-card:hover .stage-badge i {
+            transform: rotate(10deg);
+        }
+
+        .stage-card-body {
+            padding: 55px 25px 35px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            background: transparent;
+            flex-grow: 1;
+        }
+
+        .stage-card-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--main);
+            margin-bottom: 12px;
+            transition: var(--tr);
+        }
+
+        [data-theme="dark"] .stage-card-title {
+            color: #f1f5f9;
+        }
+
+        .stage-card:hover .stage-card-title {
+            color: var(--blue);
+        }
+
+        .stage-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0 25px;
+            width: 100%;
+        }
+
+        .stage-divider .line {
+            width: 35px;
+            height: 2px;
+            background-color: var(--brd);
+            border-radius: 2px;
+        }
+
+        .stage-divider .dot {
+            width: 7px;
+            height: 7px;
+            background-color: #dc2626;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(220, 38, 38, 0.6);
+        }
+
+        .stage-cta-btn {
+            background: #dc2626;
+            color: white;
+            padding: 12px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border: 2px solid #b91c1c !important;
+            cursor: pointer;
+            transition: var(--tr);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.25);
+            font-family: 'Tajawal', sans-serif;
+            direction: rtl; 
+        }
+
+        .stage-cta-btn:hover {
+            background: #b91c1c;
+            transform: scale(1.04);
+            box-shadow: 0 12px 30px rgba(220, 38, 38, 0.45);
+            border-color: #dc2626 !important;
+        }
+
+        .stage-cta-btn .arrow-circle {
+            width: 30px;
+            height: 30px;
+            background: white;
+            color: #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: var(--tr);
+        }
+
+        .stage-card:hover .stage-cta-btn .arrow-circle,
+        .stage-cta-btn:hover .arrow-circle {
+            transform: scale(1.1) rotate(-360deg);
+            background: #dc2626;
+            color: white;
+        }
+
+        /* ===== تصميم زر عودة بسهم حركي احترافي للغاية ===== */
+        .back-btn {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 12px;
+            background: var(--card);
+            border: 2px solid var(--main) !important;
+            padding: 11px 24px;
+            border-radius: 50px;
+            color: var(--main);
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: var(--tr);
+            outline: none;
+            box-shadow: var(--shd);
+            z-index: 5;
+        }
+        [data-theme="dark"] .back-btn {
+            border-color: var(--blue) !important;
+            color: var(--blue);
+        }
+        .back-btn svg {
+            width: 22px;
+            height: 22px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            stroke: currentColor;
+        }
+        .back-btn:hover {
+            background: var(--main);
+            color: #fff;
+            transform: translateX(6px); 
+            box-shadow: var(--luxury-glow);
+            border-color: var(--main) !important;
+        }
+        [data-theme="dark"] .back-btn:hover {
+            background: rgba(79, 172, 254, 0.1);
+            color: var(--blue);
+            border-color: var(--blue) !important;
+        }
+        .back-btn:hover svg {
+            transform: translateX(5px) scale(1.1); 
+        }
+
+        /* ===== اتصالات التليجرام الفخمة بالفوتر ===== */
+        .telegram-groups-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .tg-footer-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #0088cc, #00a2ed);
+            color: white !important;
+            padding: 16px 28px; 
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 800;
+            transition: var(--tr);
+            box-shadow: 0 8px 25px rgba(0, 136, 204, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.25) !important;
+            width: 100%;
+        }
+        
+        .tg-footer-btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 136, 204, 0.45), var(--luxury-glow);
+            background: linear-gradient(135deg, #00a2ed, #22b5ff);
+            border-color: white !important;
+        }
+        .tg-footer-btn i {
+            font-size: 1.4rem;
+        }
+
+        .ov-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(15px);z-index:3000;display:none;align-items:center;justify-content:center;padding:15px; opacity: 0; transition: opacity 0.4s ease;}
+        .ov-modal.show-modal { opacity: 1; display: flex; }
+        .md-card{background:var(--card);border-radius:24px;padding:45px 35px;max-width:500px;width:100%;text-align:center; border: 2px solid var(--brd); box-shadow: var(--luxury-glow); transform: translateY(30px); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3100;}
+        
+        /* الفوتر والتذييل - تم تقليص Z-Index للتوافق مع شموخ البرج */
+        footer{
+            background-color:#0a0f1d;
+            color:#fff;
+            padding:80px 8% 40px;
+            direction:rtl;
+            position:relative;
+            border-top: 2px solid rgba(255,255,255,0.08);
+            z-index: 1; /* الفوتر كقاعدة خلف البرج الذي يحمل z-index: 2 */
+        }
+
+        /* الشعار الجديد الفاخر */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px 20px;
+            margin-top: 50px;
+            border-top: 2px solid rgba(255,255,255,0.08);
+            width: 100%;
+        }
+        .logo-img {
+            max-width: 450px; 
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: var(--tr);
+            filter: brightness(1.1) contrast(1.05);
+        }
+        .logo-img:hover {
+            transform: scale(1.05) translateY(-8px);
+            box-shadow: 0 30px 60px rgba(79, 172, 254, 0.35);
+        }
+
+        .notif-btn,.prof-ic{width:42px;height:42px;border-radius:50%;border:2px solid var(--brd);background:var(--card);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--tr);color:var(--txt); z-index: 10;}
+        .notif-btn:hover,.prof-ic:hover{border-color:var(--blue); transform: scale(1.05); box-shadow: var(--luxury-glow);}
+        .notif-btn.show,.prof-ic.show{display:flex}
+        .notif-badge{position:absolute;top:-2px;right:-2px;background:#ef4444;color:#fff;font-size:.65rem;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--card)}
+        .notif-badge:empty,.notif-badge[data-count="0"]{display:none}
+        .notif-dropdown{position:absolute;top:55px;left:0;width:340px;max-height:400px;overflow-y:auto;background:var(--card);border:1px solid var(--brd);border-radius:20px;box-shadow:var(--shd);display:none;z-index:2000;padding:15px}
+        .notif-dropdown.open{display:block}
+        .notif-item{padding:12px;border-radius:14px;margin-bottom:8px;cursor:pointer;transition:var(--tr);border:1px solid transparent}
+        .notif-item:hover{background:rgba(79,172,254,.05);border-color:var(--blue)}
+        
+        .view{display:none;padding-top:90px;min-height:100vh; position: relative; z-index: 2;}.view.active{display:block; animation: fadeInView 0.5s cubic-bezier(0.4,0,0.2,1);}
+        @keyframes fadeInView { from{opacity:0; transform:translateY(15px)} to{opacity:1; transform:translateY(0)} }
+
+        /* الكورسات */
+        .course-page{max-width:1000px;margin:auto;padding:30px 20px; position: relative; z-index: 5;}
+        .sub-banner{background:var(--grad);color:#fff;padding:35px;border-radius:28px;display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;gap:15px; box-shadow: var(--luxury-glow); border: 2px solid var(--main); z-index: 4;}
+        [data-theme="dark"] .sub-banner { border-color: var(--blue); }
+
+        /* الازرار العامة */
+        .btn-m { display: inline-flex; justify-content: center; align-items: center; gap: 8px; font-family: inherit; font-weight: 700; cursor: pointer; transition: var(--tr); border-radius: 50px; border: 2px solid var(--main) !important; z-index: 5;}
+        [data-theme="dark"] .btn-m { border-color: var(--blue) !important; }
+        .btn-s { background: var(--grad); color: white; box-shadow: 0 10px 20px rgba(79,172,254,0.3); }
+        .btn-s:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(79,172,254,0.5); }
+        .btn-o { background: transparent; border: 2px solid var(--main) !important; color: var(--main); }
+        [data-theme="dark"] .btn-o { border-color: var(--blue) !important; color: var(--blue); }
+
+        #auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(20px);z-index:2000;display:none;align-items:center;justify-content:center;padding:15px}
+        .auth-card{background:var(--card);width:100%;max-width:900px;display:flex;border-radius:30px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6);max-height:95vh; transition: var(--tr); border: 2px solid var(--main); z-index: 2005;}
+        [data-theme="dark"] .auth-card { border-color: var(--blue); }
+
+        .social-ic{display:flex;gap:12px;margin-top:15px}
+        .social-ic a{color:#fff;width:40px;height:40px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;border-radius:50%;text-decoration:none;transition:var(--tr);font-size:1.1rem; border: 2px solid rgba(255,255,255,0.1) !important;}
+        .social-ic a:hover{background:var(--blue);transform:scale(1.15) translateY(-3px); border-color: var(--blue) !important; box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4); }
+
+        /* تعديل وتحسين استعلامات الوسائط (Media Queries) للتوافق الذكي والتجاوب الشامل والسريع */
+        @media(max-width:1024px) {
+            .hero-two-columns { gap: 2rem; }
+            .stages-grid { grid-template-columns: repeat(2, 1fr); }
+            .right-image-area { margin-top: 20px; }
+        }
+
+        @media(max-width:768px){
+            .hero-two-columns{flex-direction:column-reverse;gap:2rem;align-items:center;text-align:center;}
+            .center-content, .teacher-section-new, .main-headline, .subhead-ar{text-align:center;}
+            .right-image-area{order:1}
+            .center-content{order:2; padding-left: 0; /* إلغاء الحشوة اليسارية في الجوال للمركزية */}
+            .right-img{width:360px;transform:translateY(0)}
+            .right-img:hover{transform:translateY(-5px) scale(1.02)}
+            .stats-bar{flex-direction:column;gap:25px;text-align:center;width:95%; padding: 30px;}
+            .hero-bigben-bg { max-width: 50%; height: 95%; bottom: -30px; }
+            .stages-grid { grid-template-columns: 1fr; gap: 30px; padding: 0 10px; }
+            footer { padding: 50px 5% 30px; }
+            .logo-img { max-width: 350px; }
+            .tg-footer-btn { font-size: 0.95rem; padding: 12px 20px; }
+        }
+        @media(max-width:480px){
+            .navbar{padding:10px 4%}
+            .nav-actions {gap: 5px;}
+            .nav-btn{padding:8px 12px;font-size:0.75rem; gap: 4px;}
+            .nav-btn svg { width: 14px; height: 14px; }
+            .logo-text{font-size:1.4rem}
+            .section{padding:50px 4%}
+            .main-headline{font-size: 2.1rem; }
+            .subhead-ar{font-size: 1.1rem; }
+            .right-img{width:280px}
+            .logo-img { max-width: 280px; }
+        }
+
+        /* ===== Implementing course pages and pricing details... ===== */
+        .code-section{background:var(--card);border:2px dashed var(--blue);border-radius:20px;padding:25px;margin-bottom:25px;text-align:center;display:none;transition:var(--tr); z-index: 5;}
+        .code-section input{max-width:280px;text-align:center;font-size:1.1rem;letter-spacing:3px;font-weight:800;padding:12px;border-radius:12px;border:2px solid var(--brd);background:var(--bg);color:var(--txt);outline:none;transition:.3s}
+        .cg-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:25px 10px;background:var(--bg2);border:1px solid var(--brd);border-radius:25px;margin-bottom:20px;transition:background .4s; z-index: 3;}
+        
+        /* كارد الكورسات الخلفية مع براويز تفاعلية واضحة جداً وتجريد الصور */
+        .v-card{background:var(--card);border:2px solid var(--main) !important;border-radius:20px;width:310px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shd);transition:var(--tr); z-index: 3;}
+        [data-theme="dark"] .v-card { border-color: var(--blue) !important; }
+        .v-card:hover{transform:translateY(-8px);box-shadow:var(--luxury-glow); border-color:var(--blue) !important;}
+        
+        /* حاوية برواز مخصصة داخل الكروت الخلفية بدون صور افتراضية ريثما يتم رفع الصور لاحقاً */
+        .vc-img-placeholder{width:100%;height:140px; position: relative; background: linear-gradient(135deg, rgba(26,42,108,0.05), rgba(79,172,254,0.05)); border-bottom: 2px solid var(--brd); display: flex; align-items: center; justify-content: center; color: var(--txt2);}
+        
+        .vc-tag{padding:8px;font-weight:bold;text-align:center;color:#fff;font-size:13px}
+        .vt-1{background:#38bdf8}.vt-2{background:#10b981}.vt-3{background:#a855f7}
+        .vc-body{padding:18px;flex-grow:1}
+        .vc-body h5{color:var(--main);font-weight:bold;font-size:16px;margin-bottom:8px}
+        [data-theme="dark"] .vc-body h5{color:#e2e8f0}
+        .vc-body p{color:var(--txt2);font-size:13px;line-height:1.6}
+        .vc-foot{padding:0 18px 18px}
+        
+        .btn-a{display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center;padding:12px;border-radius:50px;text-decoration:none;font-weight:bold;color:#fff;transition:var(--tr);font-size:.95rem; border: 2px solid transparent !important; z-index: 4;}
+        .ba-1{background:linear-gradient(135deg,#38bdf8,#0284c7); border-color: #0284c7 !important;}
+        .ba-2{background:linear-gradient(135deg,#10b981,#059669); border-color: #059669 !important;}
+        .ba-3{background:linear-gradient(135deg,#a855f7,#7c3aed); border-color: #7c3aed !important;}
+        .btn-a:hover{transform:scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); border-color: white !important;}
+        
+        .grade-opts{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+        .grade-card{background:var(--card);border:2px solid var(--main) !important;border-radius:24px;width:370px;padding:30px;text-align:center;transition:var(--tr);cursor:pointer;box-shadow:var(--shd); z-index: 3;}
+        [data-theme="dark"] .grade-card { border-color: var(--blue) !important; }
+        .grade-card:hover{border-color:var(--blue) !important;transform:translateY(-8px);box-shadow:var(--luxury-glow);}
+        .grade-card h4{color:var(--main);margin-bottom:12px; font-size:1.4rem;}
+        [data-theme="dark"] .grade-card h4{color:#fff;}
+        .grade-card .gc-price{font-size:2rem;font-weight:800;margin:15px 0}
+        .grade-card ul{list-style:none;padding:0;text-align:right}
+        .grade-card li{color:var(--txt2);padding:6px 0;font-size:1rem}
+        
+        .auth-info{flex:1;background:var(--grad);color:#fff;padding:50px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+        .auth-info::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1523050853064-dbad350c701a?auto=format&fit=crop&q=80&w=800') center/cover;opacity:0.2; mix-blend-mode: overlay;}
+        .auth-form{flex:1.2;padding:40px;position:relative;direction:rtl;overflow-y:auto;max-height:95vh;background:var(--card); z-index: 3;}
+        .auth-form input,.auth-form select{width:100%;padding:14px;margin-bottom:15px;border:2px solid var(--brd);border-radius:12px;outline:none;transition:var(--tr);background:var(--bg);color:var(--txt);font-size:1rem;font-family:inherit;}
+        .auth-form input:focus,.auth-form select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,172,254,.15); transform:translateY(-2px);}
+        .err-msg{color:#ef4444;font-size:.85rem;margin-top:-10px;margin-bottom:10px;display:none;text-align:right;font-weight:700}
+        
+        /* تأثيرات كارت الرحلة الجديد وبراويز واضحة */
+        .journey-card {background: var(--card);border-radius: 40px;padding: 70px 30px;text-align: center;max-width: 900px;margin: 40px auto 20px;box-shadow: 0 20px 60px rgba(0,0,0,0.05);position: relative;overflow: hidden;border: 2px solid var(--main);transition: var(--tr); z-index: 3;}
+        [data-theme="dark"] .journey-card { border-color: var(--blue); }
+        .journey-card:hover {box-shadow: var(--luxury-glow);transform: translateY(-5px);}
+        .rocket-scene {position: relative;display: inline-block;margin-bottom: 20px;padding: 20px;}
+        .rocket-3d {font-size: 7rem;display: inline-block;animation: rocketTakeoff 4s ease-in-out infinite;filter: drop-shadow(0 20px 20px rgba(0,0,0,0.15));position: relative;z-index: 2;}
+        @keyframes rocketTakeoff {0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-20px) scale(1.05); }}
+        .star-1, .star-2, .star-3 {position: absolute;color: #fca5a5;animation: twinkle 2s infinite alternate;opacity: 0.5;}
+        .star-1 { top: 10px; right: 0px; font-size: 1.2rem; animation-delay: 0s; }
+        .star-2 { top: 40px; left: -20px; font-size: 0.8rem; color: #93c5fd; animation-delay: 0.5s; }
+        .star-3 { bottom: 20px; right: -30px; font-size: 1rem; color: #fcd34d; animation-delay: 1s; }
+        @keyframes twinkle { from { opacity: 0.3; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+        .journey-title {font-size: 3.5rem;font-weight: 800;margin-bottom: 10px;font-family: 'Tajawal', sans-serif;}
+        .journey-title .t-blue { color: var(--main); }
+        .journey-title .t-red { color: #dc2626; }
+        [data-theme="dark"] .journey-title .t-blue { color: #f1f5f9; }
+        .journey-divider {display: flex;align-items: center;justify-content: center;gap: 20px;margin: 25px 0 35px;}
+        .journey-divider::before, .journey-divider::after {content: '';height: 1px;width: 60px;background: linear-gradient(90deg, transparent, #dc2626, transparent);opacity: 0.5;}
+        .journey-divider i { color: #dc2626; font-size: 1.5rem; }
+        .btn-journey {background: #dc2626;color: white;padding: 18px 45px;border-radius: 50px;font-size: 1.2rem;font-weight: 800;border: 2px solid #b91c1c !important;cursor: pointer;display: inline-flex;align-items: center;gap: 12px;transition: var(--tr);box-shadow: 0 15px 30px rgba(220, 38, 38, 0.25);font-family: 'Inter', system-ui, sans-serif; z-index: 4;}
+        .btn-journey:hover {transform: translateY(-5px) scale(1.02);box-shadow: 0 20px 40px rgba(220, 38, 38, 0.4);background: #b91c1c; border-color: #dc2626 !important;}
+        
+        .tg-small-btn {
+            background: linear-gradient(135deg, #0088cc, #00a2ed);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--tr);
+            border: 2px solid rgba(255, 255, 255, 0.2) !important;
+            text-decoration: none;
+            z-index: 11;
+        }
+        .tg-small-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.4);
+            border-color: white !important;
+        }
+
+        .whatsapp-float { position: fixed; bottom: 30px; left: 30px; z-index: 9999; background: #25D366; color: #fff; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 10px 20px rgba(37,211,102,0.3); transition: var(--tr); border: 2px solid white !important;}
+        .whatsapp-float:hover { transform: scale(1.1) rotate(10deg); box-shadow: 0 15px 30px rgba(37,211,102,0.5); }
+        @media(max-width:768px){ .whatsapp-float { bottom: 20px; left: 20px; width: 50px; height: 50px; font-size: 25px; } }
+        
+        @media(max-width:768px){/deep/ .journey-title { font-size: 2.2rem; } .rocket-3d { font-size: 5rem; } .btn-journey { padding: 15px 30px; font-size: 1rem; }}
+
+        /* ===== Rendering exam screens and quiz components... ===== */
+        .res-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(15px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .res-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* تصميم زر الاشتراك الرئيسي الفخم */
+        .sub-price-btn {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white !important;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            cursor: pointer;
+            border: 2px solid #b91c1c !important;
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.35);
+            transition: var(--tr);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: inherit;
+            text-decoration: none;
+            outline: none;
+            z-index: 5;
+        }
+        .sub-price-btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(220, 38, 38, 0.55), var(--luxury-glow);
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
+            border-color: #dc2626 !important;
+        }
+
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo-container" onclick="showHome()">
+        <!-- لوجو الختم الفخم المعتمد الجديد ذو الخلفية الشفافة المفرغة بالكامل -->
+        <img src="https://i.postimg.cc/bvNSxgjB/Chat-GPT-Image-11-ywnyw-2026-03-26-54-m-removebg-preview.png" alt="Logo" class="nav-logo-img">
+        <!-- إبقاء اسم Miss EMO طبيعياً وفخماً تماماً بخط التوقيع الكلاسيكي دون ملامسته بأي كود أو لف خارجي -->
+        <div class="logo-text signature-font" style="font-size:2rem; cursor:pointer;" onclick="showHome()">Miss EMO</div>
+    </div>
+
+    <div class="nav-actions">
+        <!-- زر طلب الكتب (مربوط بالـ Modal الجديد) -->
+        <button class="nav-btn books-btn" id="booksNavBtn" onclick="openBooksModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            طلب الكتب
+        </button>
+        <button class="nav-btn subscribe-btn" id="subscribeNavBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v8M8 12h8"/>
+            </svg>
+            اشتراك الآن
+        </button>
+        <button class="nav-btn login-btn" id="loginNavBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            تسجيل دخول
+        </button>
+        
+        <!-- زر الإضاءة -->
+        <button class="theme-switch" id="themeToggle">
+            <div class="switch-thumb"></div>
+            <div class="switch-icon sun-icon-btn">
+                <i class="fa-solid fa-sun" style="font-size:14px"></i>
+            </div>
+            <div class="switch-icon moon-icon-btn">
+                <i class="fa-solid fa-moon" style="font-size:14px"></i>
+            </div>
+        </button>
+        
+        <!-- الأزرار المخفية بعد التسجيل -->
+        <div class="notif-btn" id="notifBtn" onclick="toggleNotifications()">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-badge" id="notifBadge"></span>
+            <div class="notif-dropdown" id="notifDrop"><div id="notifList"><div class="notif-empty"><i class="fa-solid fa-bell-slash"></i><br>لا توجد إشعارات</div></div></div>
+        </div>
+        <div class="prof-ic" id="profIc" onclick="navigateTo('profile')"><span id="profInit">ط</span></div>
+    </div>
+</nav>
+
+<!-- Modal طلب الكتب الفخم -->
+<div class="ov-modal" id="booksModal">
+    <div class="md-card">
+        <i class="fa-solid fa-book-open-reader" style="color: var(--blue); font-size: 4rem; margin-bottom: 20px; filter: drop-shadow(0 10px 15px rgba(79,172,254,0.3));"></i>
+        <h2 class="signature-font" style="color: var(--main); margin-bottom: 15px; font-size: 3rem;">قريباً جداً</h2>
+        <p style="color: var(--txt2); margin-bottom: 30px; font-size: 1.15rem; line-height: 1.8; font-weight: 500;">
+            نعمل بشغف على تجهيز متجر الكتب الخاص بالمنصة لتقديم أفضل تجربة تعليمية لكم. سيتم إضافة المنتجات وتفعيل الطلب قريباً!
+        </p>
+        <button onclick="closeBooksModal()" class="btn-m btn-s" style="padding: 14px 45px; font-size: 1.1rem; width: 100%;">
+            حسناً، بانتظاركم <i class="fa-solid fa-heart" style="margin-right: 8px;"></i>
+        </button>
+    </div>
+</div>
+
+<main id="home" class="view active">
+    <!-- ===== STREAMING_CHUNK: Creating the Hero page and majestic elements... ===== -->
+    <div class="hero-new">
+        <!-- عمود برج بيج بن الكبير والشاهق المدمج بداخل خلفية الهيرو الرئيسية مباشرة -->
+        <div class="big-ben-hero-container">
+            <img src="https://i.ibb.co/C5TgT8DQ/Chat-GPT-Image-16-2026-03-17-47.png" alt="Big Ben" class="big-ben-hero-img">
+        </div>
+
+        <div class="hero-two-columns">
+            
+            <!-- Professional Teacher Showcase - مكان مفرغ ومخصص لصورة Miss Eman PNG بوهج وتأثير طفو فخم للغاية -->
+            <div class="right-image-area reveal">
+                <div class="showcase-avatar-wrapper">
+                    <div class="showcase-blue-glow"></div>
+                    <!-- مساحة مخصصة نظيفة لاستقبال الصورة مستقبلاً -->
+                    <div class="img-upload-placeholder" id="teacherPlaceholder">
+                        [ مكان الصورة ]
+                    </div>
+                </div>
+            </div>
+            
+            <div class="center-content reveal" style="transition-delay: 0.1s;">
+                <div class="main-headline">
+                    <span class="english-word">ENGLISH</span>
+                    <span class="platform-word">PLATFORM</span>
+                </div>
+                <div class="subhead-ar">تعلم الإنجليزية بطريقة مختلفة <br>مع أقوى منصة للمرحلة الثانوية.</div>
+                
+                <button class="start-journey-btn" id="startJourneyBtn">
+                    START YOUR JOURNEY NOW
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                
+                <div class="teacher-section-new">
+                    <!-- اسم المس بخط التوقيع الفخم -->
+                    <div class="teacher-name-new signature-font">Miss Eman Mamdouh</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط الإحصائيات (تم توفير مسافة مرتاحة من الأعلى 50px) -->
+    <div class="stats-bar reveal" id="statsBar">
+        <div class="stat-item"><h2 data-target="500">0</h2><p>+K تيك توك <i class="fa-brands fa-tiktok" style="color:#ff0050; margin-right:5px;"></i></p></div>
+        <div class="stat-item"><h2 data-target="505">0</h2><p>+K يوتيوب <i class="fa-brands fa-youtube" style="color:#ff0000; margin-right:5px;"></i></p></div>
+        <div class="stat-item"><h2 data-target="125">0</h2><p>+K فيسبوك <i class="fa-brands fa-facebook" style="color:#1877f2; margin-right:5px;"></i></p></div>
+    </div>
+
+    <!-- section parameters features -->
+    <section class="section">
+        <!-- عنوان القسم بخط التوقيع الفخم لاسم Miss Eman وممزوج بتاجوال العربي -->
+        <h2 class="sec-title reveal" style="font-size: 2.5rem; text-align: center;">
+            <span style="font-family:'Tajawal', sans-serif; font-weight:800; vertical-align: middle;">ليه تختار</span> 
+            <span class="signature-font" style="font-size: 3.5rem; color: var(--main); display: inline-block; direction: ltr; margin: 0 10px; vertical-align: middle;">Miss Eman</span> 
+            <span style="font-size: 2.2rem; vertical-align: middle;">❤️</span>
+        </h2>
+        
+        <!-- كروت خالية تماماً من الصور وتعتمد على البراويز الفخمة والتأثيرات الزجاجية Glass Effect -->
+        <div class="feat-row">
+            <div class="feat-card reveal">
+                <i class="fa-solid fa-book-open" style="color:#ef4444"></i>
+                <h3>تأسيس متكامل</h3>
+                <p>بأسلوب تفاعلي وقواعد مبسطة: هتفهم تركيبة الجملة واللغويات من أول مرة وبدون أي تعقيد.</p>
+            </div>
+            <div class="feat-card reveal" style="transition-delay: 0.1s;">
+                <i class="fa-solid fa-clipboard-check" style="color:#1e3a5f"></i>
+                <h3>تطبيق مستمر</h3>
+                <p>بنك أسئلة متجدد وورش عمل دورية بتدريبك على نمط الامتحانات الجديد علشان تدخل لجنتك وأنت مطمن.</p>
+            </div>
+            <div class="feat-card reveal" style="transition-delay: 0.2s;">
+                <i class="fa-solid fa-key" style="color:#ef4444"></i>
+                <h3>مفاتيح الحل السريعة</h3>
+                <p>تريكات واختصارات ذاسية ومجربة بتعلمك إزاي تقرأ السؤال وتوصل للإجابة الصح في ثوان معدودة وبثقة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الكورسات -->
+    <section class="section">
+        <h2 class="sec-title reveal">الكورسات</h2>
+        <div class="grid-c">
+            <!-- كورس 01: مراجعة نهائية -->
+            <div class="card-i reveal" onclick="goToFinalReview()">
+                <div style="font-size: 1.5rem; font-weight: 800; color: #ef4444; margin-bottom: 10px;">01</div>
+                <i class="fa-solid fa-medal" style="color:#ef4444"></i>
+                <h3>مراجعة نهائية</h3>
+                <p>مراجعة شاملة ومكثفة لكل ما تم دراسته مع أهم الأسئلة المتوقعة ونصائح ذهبية تضمن لك أعلى الدرجات.</p>
+                <button class="btn-m btn-s" style="margin-top: 20px; width: 100%; padding: 12px; background: #ef4444; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">دخول للكورس <i class="fa-solid fa-arrow-left"></i></button>
+            </div>
+            <!-- كورس 02: مراجعة لكل يونت -->
+            <div class="card-i reveal" onclick="goToUnitReviewSelect()" style="transition-delay: 0.1s;">
+                <div style="font-size: 1.5rem; font-weight: 800; color: #1e3a5f; margin-bottom: 10px;">02</div>
+                <i class="fa-solid fa-clipboard-list" style="color:#1e3a5f"></i>
+                <h3>مراجعة لكل يونت</h3>
+                <p>مراجعة منظمة لكل وحدة على حدة بشرح مبسط وأمثلة متنوعة وأسئلة تدريبية على كل نقطة مهمة.</p>
+                <button class="btn-m btn-s" style="margin-top: 20px; width: 100%; padding: 12px; background: #1e3a5f; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">دخول للكورس <i class="fa-solid fa-arrow-left"></i></button>
+            </div>
+            <!-- كورس 03: كورس التأسيس -->
+            <div class="card-i reveal" onclick="goToFinalPage('كورس التأسيس الشامل','مجاني',1)" style="transition-delay: 0.2s;">
+                <div style="font-size: 1.5rem; font-weight: 800; color: #ef4444; margin-bottom: 10px;">03</div>
+                <i class="fa-solid fa-book" style="color:#ef4444"></i>
+                <h3>كورس التأسيس</h3>
+                <p>تأسيس شامل من الصفر في جميع قواعد اللغة الإنجليزية خطوة بخطوة بأسلوب سهل وفعال.</p>
+                <button class="btn-m btn-s" style="margin-top: 20px; width: 100%; padding: 12px; background: #ef4444; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">دخول للكورس <i class="fa-solid fa-arrow-left"></i></button>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px; color: var(--txt2); font-weight: 600;">
+            <i class="fa-solid fa-lock" style="margin-left: 8px;"></i> اختر الكورس الذي يناسبك وابدأ رحلتك الآن
+        </div>
+    </section>
+
+    <!-- قسم المراحل الدراسية -->
+    <section class="section" id="gradesSection" style="background:var(--bg2);border-radius:80px 80px 0 0;transition:background 0.6s ease; padding-top: 80px;">
+        <h2 class="sec-title reveal">المراحل الدراسية</h2>
+        
+        <div class="stages-grid">
+            
+            <!-- كارت الصف الأول الثانوي -->
+            <div class="stage-card reveal" onclick="goToGradeOptions('الصف الأول الثانوي')">
+                <div class="stage-img-wrapper">
+                    <div class="img-upload-placeholder" id="grade1Placeholder">
+                        [ مكان الصورة ]
+                    </div>
+                </div>
+                <div class="stage-badge">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="stage-card-body">
+                    <h3 class="stage-card-title">الصف الأول الثانوي</h3>
+                    <div class="stage-divider">
+                        <span class="line"></span>
+                        <span class="dot"></span>
+                        <span class="line"></span>
+                    </div>
+                    <button class="stage-cta-btn">
+                        <span>ابدأ الآن</span>
+                        <span class="arrow-circle">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- كارت الصف الثاني الثانوي -->
+            <div class="stage-card reveal" style="transition-delay: 0.1s;" onclick="goToGradeOptions('الصف الثاني الثانوي')">
+                <div class="stage-img-wrapper">
+                    <div class="img-upload-placeholder" id="grade2Placeholder">
+                        [ مكان الصورة ]
+                    </div>
+                </div>
+                <div class="stage-badge">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="stage-card-body">
+                    <h3 class="stage-card-title">الصف الثاني الثانوي</h3>
+                    <div class="stage-divider">
+                        <span class="line"></span>
+                        <span class="dot"></span>
+                        <span class="line"></span>
+                    </div>
+                    <button class="stage-cta-btn">
+                        <span>ابدأ الآن</span>
+                        <span class="arrow-circle">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- كارت الصف الثالث الثانوي -->
+            <div class="stage-card reveal" style="transition-delay: 0.2s;" onclick="goToGradeOptions('الصف الثالث الثانوي')">
+                <div class="stage-img-wrapper">
+                    <div class="img-upload-placeholder" id="grade3Placeholder">
+                        [ مكان الصورة ]
+                    </div>
+                </div>
+                <div class="stage-badge">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="stage-card-body">
+                    <h3 class="stage-card-title">الصف الثالث الثانوي</h3>
+                    <div class="stage-divider">
+                        <span class="line"></span>
+                        <span class="dot"></span>
+                        <span class="line"></span>
+                    </div>
+                    <button class="stage-cta-btn">
+                        <span>ابدأ الآن</span>
+                        <span class="arrow-circle">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- سيكشن ابدأ رحلتك الآن -->
+    <section class="section" style="padding-bottom: 20px;">
+        <div class="journey-card reveal">
+            <div class="rocket-scene">
+                <div class="rocket-3d">🚀</div>
+                <i class="fa-solid fa-star star-1"></i>
+                <i class="fa-solid fa-star star-2"></i>
+                <i class="fa-solid fa-star star-3"></i>
+            </div>
+            <h2 class="journey-title">
+                <span class="t-blue">ابدأ رحلة</span> <span class="t-red">التفوق الآن</span>
+            </h2>
+            <div class="journey-divider">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <button class="btn-journey" onclick="scrollToSubscribe()">
+                START YOUR JOURNEY NOW <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<section id="unitRevSel" class="view">
+    <div class="course-page">
+        <button class="back-btn" onclick="backStep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 19 12 12 5"></polyline>
+            </svg>
+            العودة للخلف
+        </button>
+        <div class="sub-banner">
+            <div>
+                <h2>مراجعة لكل يونت</h2>
+                <p>اختاري المرحلة</p>
+            </div>
+        </div>
+        <div class="cg-wrap" id="urSelCards"></div>
+    </div>
+</section>
+
+<section id="unitRevUnits" class="view">
+    <div class="course-page">
+        <button class="back-btn" onclick="backStep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 19 12 12 5"></polyline>
+            </svg>
+            العودة للخلف
+        </button>
+        <div class="sub-banner">
+            <div>
+                <h2 id="urTitle">مراجعة يونت</h2>
+            </div>
+            <div style="font-size:1.2rem;font-weight:800">الاشتراك: <span id="urPrice">0</span> ج.م</div>
+        </div>
+        <div class="cg-wrap" id="urPairsC"></div>
+    </div>
+</section>
+
+<section id="finalRev" class="view">
+    <div class="course-page">
+        <button class="back-btn" onclick="backStep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 19 12 12 5"></polyline>
+            </svg>
+            العودة للخلف
+        </button>
+        <div class="sub-banner">
+            <div>
+                <h2>مراجعة نهائية</h2>
+            </div>
+        </div>
+        <div class="cg-wrap" id="frCards"></div>
+    </div>
+</section>
+
+<section id="gradeOpts" class="view">
+    <div class="course-page">
+        <button class="back-btn" onclick="backStep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 19 12 12 5"></polyline>
+            </svg>
+            العودة للخلف
+        </button>
+        <div class="sub-banner">
+            <div>
+                <h2 id="goTitle">المرحلة</h2>
+                <p>اختار نوع الاشتراك</p>
+            </div>
+        </div>
+        <div class="grade-opts" id="goCards"></div>
+    </div>
+</section>
+
+<section id="course" class="view">
+    <div class="course-page">
+        <button class="back-btn" onclick="backStep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 19 12 12 5"></polyline>
+            </svg>
+            العودة للخلف
+        </button>
+        
+        <!-- Premium Feature Box "لماذا تشترك في هذا الكورس؟" مبروز مع أيقونات احترافية وبدون السعر المشوه -->
+        <div class="course-det" id="cDet" style="background:var(--card); border: 2px solid var(--main); border-radius: 24px; padding: 40px; box-shadow: var(--shd); transition: var(--tr); margin-bottom: 30px;">
+            <div class="cw">
+                <h3 id="cDetTitle" style="color: var(--main); font-size: 1.8rem; font-weight: 800; margin-bottom: 25px; border-bottom: 2px solid var(--brd); padding-bottom: 15px; display: flex; align-items: center; gap: 10px;">لماذا تشترك؟ 🚀</h3>
+                <ul style="list-style: none; padding: 0; margin-bottom: 20px;">
+                    <li style="font-size: 1.15rem; color: var(--txt); margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-weight: 700;">
+                        <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i> شرح مبسط من الصفر.
+                    </li>
+                    <li style="font-size: 1.15rem; color: var(--txt); margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-weight: 700;">
+                        <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i> تدريبات تفاعلية.
+                    </li>
+                    <li style="font-size: 1.15rem; color: var(--txt); margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-weight: 700;">
+                        <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i> مراجعات واختبارات شاملة.
+                    </li>
+                    <li style="font-size: 1.15rem; color: var(--txt); margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-weight: 700;">
+                        <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.4rem;"></i> متابعة خاصة.
+                    </li>
+                </ul>
+                <p class="promo-t" style="font-size: 1.25rem; font-weight: 800; color: #dc2626; margin-top: 10px;">انضم الآن! ✨</p>
+                <div class="free-bdg" id="cBadge" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <div class="sub-banner">
+            <div>
+                <h2 id="gTitle">المرحلة</h2>
+                <p>محتوى الكورس</p>
+                <div class="sub-dates" id="courseDates"></div>
+            </div>
+            <!-- زر الاشتراك الفخم بدلاً من النص التوضيحي البسيط -->
+            <button class="sub-price-btn" id="courseSubBtn" onclick="showCodeSection()" title="اضغط للاشتراك">
+                الاشتراك الآن: <span id="cPrice">0</span> ج.م <i class="fa-solid fa-wallet" style="margin-right: 8px;"></i>
+            </button>
+        </div>
+        
+        <div class="code-section" id="codeSec">
+            <h3><i class="fa-solid fa-key"></i> أدخل كود الاشتراك</h3>
+            <input type="text" id="subCode" placeholder="XXXX-XXXX" maxlength="9"><br><br>
+            <button class="btn-m btn-s" onclick="activateCode()" style="padding: 12px 30px;">تفعيل الكود</button>
+            <p style="color:var(--txt2);margin-top:12px;font-size:.85rem">أو تواصل مع الدعم لتفعيل يدوي</p>
+        </div>
+        
+        <div class="units-wrap" id="unitsWrap" style="background:var(--card); border: 2px solid var(--main); box-shadow: var(--shd); border-radius: 24px; padding: 35px;">
+            <div class="units-title" style="color:var(--main);"><i class="fa-solid fa-layer-group"></i> محتويات الكورس</div>
+            <div id="unitsContainer">
+                <p style="text-align:center;color:var(--txt2);padding:40px">📚 اشترك أولاً لعرض المحتوى</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="examDescView" class="view">
+    <div class="course-page" style="max-width:700px">
+        <button class="back-btn" onclick="backStep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 19 12 12 5"></polyline>
+            </svg>
+            العودة للخلف
+        </button>
+        <div class="exam-desc-card" style="border: 2px solid var(--main);">
+            <h3><i class="fa-solid fa-clipboard-check"></i> <span id="edTitle">تفاصيل الامتحان</span></h3>
+            <div class="exam-stats-row">
+                <div class="exam-stat-item"><i class="fa-solid fa-clock" style="color:#f59e0b"></i><div class="es-val" id="edDuration">30</div><div class="es-label">دقيقة</div></div>
+                <div class="exam-stat-item"><i class="fa-solid fa-list-ol" style="color:#4facfe"></i><div class="es-val" id="edQuestions">10</div><div class="es-label">سؤال</div></div>
+                <div class="exam-stat-item"><i class="fa-solid fa-rotate-right" style="color:#a855f7"></i><div class="es-val" id="edAttempts">1</div><div class="es-label">محاولة</div></div>
+            </div>
+            <div class="exam-info-row" style="margin-top: 20px;">
+                <div class="exam-info-badge" style="border: 1px solid var(--brd);"><i class="fa-solid fa-star" style="color:#f59e0b"></i> النتيجة من: <b id="edTotalMark">100</b></div>
+                <div class="exam-info-badge" style="border: 1px solid var(--brd);"><i class="fa-solid fa-check-circle" style="color:#10b981"></i> درجة النجاح: <b id="edPassMark">60%</b></div>
+            </div>
+            <p style="color:var(--txt2);margin-top:20px;font-size:1rem;line-height:1.7;background:var(--bg);padding:20px;border-radius:16px;border:1px solid var(--brd)" id="edDesc">تأكد من المذاكرة جيداً قبل البدء.</p>
+        </div>
+        <button class="btn-m btn-s" style="width:100%;padding:16px;font-size:1.15rem; border-radius: 16px; margin-top:20px;" onclick="beginExamFromDesc()"><i class="fa-solid fa-play"></i> دخول الامتحان الآن</button>
+    </div>
+</section>
+
+<section id="examView" class="view">
+    <div class="exam-container" style="border: 2px solid var(--main); border-radius: 24px; padding:30px;">
+        <div class="exam-top" style="border-radius: 20px; padding: 20px; border: 1px solid var(--brd);">
+            <div>
+                <h3 style="color:var(--main);font-size:1.1rem; font-weight:800;" id="exTitle">امتحان</h3>
+                <div class="q-sum" id="qSum"><span><i class="fa-solid fa-circle" style="color:#10b981"></i> تم: <b id="ansC">0</b></span><span><i class="fa-solid fa-circle" style="color:var(--brd)"></i> متبقي: <b id="remC">0</b></span></div>
+            </div>
+            <div class="timer-d" id="exTimer" style="font-size: 1.6rem;"><i class="fa-solid fa-clock"></i><span id="tmrTxt">30:00</span></div>
+        </div>
+        <div class="q-prog" id="qProg" style="margin-bottom: 20px;"></div>
+        <div id="curQ"></div>
+        <div class="qnav">
+            <button class="btn-m btn-o" id="prevB" onclick="prevQ()" style="padding: 12px 30px;"><i class="fa-solid fa-arrow-right"></i> السابق</button>
+            <button class="btn-m btn-s" id="nextB" onclick="nextQ()" style="padding: 12px 30px;">التالي <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+        <button class="btn-m btn-s" id="subExBtn" onclick="confirmSub()" style="width:100%;margin-top:20px;padding:16px;font-size:1.1rem; background: linear-gradient(135deg,#22c55e,#16a34a); display:none;"><i class="fa-solid fa-paper-plane"></i> تسليم الامتحان</button>
+    </div>
+</section>
+
+<section id="profile" class="view">
+    <div class="profile-c" style="border: 2px solid var(--main); padding: 30px; border-radius:24px;">
+        <button class="back-btn" onclick="backStep()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 19 12 12 5"></polyline>
+            </svg>
+            العودة للخلف
+        </button>
+        <div class="prof-hd" style="box-shadow: var(--luxury-glow); border: 1px solid var(--brd);"><div class="prof-av"><i class="fa-solid fa-user"></i></div><h2 id="prfName" style="font-size: 2rem;">الطالب</h2><p id="prfEmail" style="opacity:.9; font-size: 1.1rem;">-</p></div>
+        <div class="prof-grid">
+            <div class="prof-st" style="border: 1px solid var(--brd);"><i class="fa-solid fa-book-open"></i><h4 id="prfCourses">0</h4><p>كورسات</p></div>
+            <div class="prof-st" style="border: 1px solid var(--brd);"><i class="fa-solid fa-clock"></i><h4 id="prfHours">0</h4><p>ساعة مشاهدة</p></div>
+            <div class="prof-st" style="border: 1px solid var(--brd);"><i class="fa-solid fa-chart-line"></i><h4 id="prfComp">0%</h4><p>نسبة الإكمال</p></div>
+            <div class="prof-st" style="border: 1px solid var(--brd);"><i class="fa-solid fa-star"></i><h4 id="prfAvg">0%</h4><p>متوسط الدرجات</p></div>
+        </div>
+        <div class="prof-info" style="border: 1px solid var(--brd);">
+            <h3 style="color:var(--main);margin-bottom:20px; font-size: 1.3rem;"><i class="fa-solid fa-user-gear"></i> بيانات الحساب</h3>
+            <div class="prof-row"><span class="pr-label"><i class="fa-solid fa-user"></i> الاسم</span><span class="pr-val" id="piName">-</span></div>
+            <div class="prof-row"><span class="pr-label"><i class="fa-solid fa-envelope"></i> البريد</span><span class="pr-val" id="piEmail">-</span></div>
+            <div class="prof-row"><span class="pr-label"><i class="fa-solid fa-phone"></i> الموبايل</span><span class="pr-val" id="piPhone">-</span></div>
+            <div class="prof-row"><span class="pr-label"><i class="fa-solid fa-lock"></i> كلمة المرور</span><span class="pr-val" id="piPass">••••••</span></div>
+            <div class="prof-row"><span class="pr-label"><i class="fa-solid fa-graduation-cap"></i> المرحلة</span><span class="pr-val" id="piGrade">-</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="ov-modal" id="subConf"><div class="md-card" style="border: 2px solid var(--main);"><i class="md-ic fa-solid fa-circle-question" style="color:#f59e0b; font-size: 3rem; margin-bottom: 20px;"></i><h2 style="color:var(--main);margin-bottom:12px; font-size: 1.8rem;">تأكيد التسليم؟</h2><p style="color:var(--txt2);margin-bottom:25px; font-size: 1.1rem;">لن تستطيع تعديل إجاباتك بعد التأكيد.</p><div class="md-btns" style="display:flex; gap:15px; justify-content:center;"><button onclick="submitExam()" class="btn-m btn-s" style="background:linear-gradient(135deg,#22c55e,#16a34a); padding: 12px 35px;"><i class="fa-solid fa-check"></i> تأكيد</button><button onclick="closeMd('subConf')" class="btn-m btn-o" style="padding: 12px 35px;"><i class="fa-solid fa-xmark"></i> إلغاء</button></div></div></div>
+
+<div class="res-overlay" id="exRes">
+    <div class="res-card" style="background:var(--card);border: 2px solid var(--main);border-radius:30px;padding:40px;max-width:700px;width:100%;max-height:95vh;overflow-y:auto; box-shadow: var(--luxury-glow);">
+        <div class="res-hd">
+            <div class="res-circ" id="resCirc"><span id="resScore">0%</span></div>
+            <h2 id="resMsg" style="color:var(--main); font-size: 2rem; margin-bottom: 10px;">النتيجة</h2>
+            <p id="resDet" style="color:var(--txt2); font-size: 1.1rem;"></p>
+        </div>
+        <div class="res-stats">
+            <div class="res-st"><div class="rn" id="rOk">0</div><div class="rl">صحيحة</div></div>
+            <div class="res-st"><div class="rn" id="rNo">0</div><div class="rl">خاطئة</div></div>
+            <div class="res-st"><div class="rn" id="rSk">0</div><div class="rl">لم تُحل</div></div>
+        </div>
+        <div id="resRev" style="margin-top: 25px;"></div>
+        <button class="btn-m btn-s" style="padding:16px 35px;margin-top:30px;width:100%; font-size: 1.1rem;" onclick="closeExRes()"><i class="fa-solid fa-arrow-right"></i> العودة للرئيسية</button>
+    </div>
+</div>
+
+<div id="auth-overlay"><div class="auth-card"><div class="auth-info"><h2 class="signature-font" style="font-size: 3.5rem; margin-bottom: 15px;">Welcome!</h2><p style="font-size: 1.2rem; font-weight: 500;">انضم لآلاف الطلاب المتفوقين في أقوى منصة تعليمية.</p></div><div class="auth-form"><i class="fa-solid fa-xmark" onclick="closeAuth()" style="position:absolute;top:25px;left:25px;cursor:pointer;font-size:1.5rem;color:var(--txt2); transition: var(--tr);" onmouseover="this.style.color='var(--main)'" onmouseout="this.style.color='var(--txt2)'"></i><div id="loginBox"><h2 style="color:var(--main);margin-bottom:25px; font-size: 1.8rem; font-weight: 800;">تسجيل الدخول</h2><form onsubmit="handleLogin(event)"><input type="tel" name="phone" placeholder="رقم الموبايل" required><div class="err-msg" id="lPhErr">رقم الموبايل 11 رقم!</div><input type="password" name="password" placeholder="كلمة المرور" required><div class="err-msg" id="lPwErr">كلمة المرور 5+ أرقام!</div><button type="submit" class="btn-m btn-s" style="width:100%;padding:14px; font-size: 1.1rem; margin-top: 10px;">دخول للمنصة <i class="fa-solid fa-arrow-left"></i></button></form><p style="text-align:center;margin-top:20px;font-size:1rem; color: var(--txt2);">ليس لديك حساب؟ <a href="javascript:void(0)" onclick="toggleAuth('register')" style="color:var(--blue); font-weight: 700; text-decoration: none;">أنشئ حساب الآن</a></p></div><div id="regBox" style="display:none"><h2 style="color:var(--main);margin-bottom:20px; font-size: 1.8rem; font-weight: 800;">إنشاء حساب جديد</h2><form onsubmit="handleReg(event)"><input name="full_name" placeholder="الاسم الكامل" required><input name="email" type="email" placeholder="البريد الإلكتروني" required><input name="phone" type="tel" placeholder="رقم الموبايل" required><div class="err-msg" id="rPhErr">رقم الموبايل 11 رقم!</div><input name="parent_phone" type="tel" placeholder="رقم ولي الأمر" required><select name="grade" required><option value="">السنة الدراسية</option><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select><select name="study_type" required><option value="">سنتر أم أون لاين؟</option><option value="center">سنتر</option><option value="online">أون لاين</option></select><select name="governorate" required><option value="">المحافظة</option><option>قنا</option><option>القاهرة</option><option>الإسكندرية</option></select><input name="city" placeholder="المدينة" required><input name="password" type="password" placeholder="كلمة المرور (5+)" required><div class="err-msg" id="rPwErr">كلمة المرور 5+ أرقام!</div><button type="button" id="showPolBtn" class="btn-m btn-o" style="width:100%;padding:12px;margin-top:10px;">عرض سياسة المنصة</button><button type="submit" id="regSubBtn" class="btn-m btn-s" style="width:100%;padding:14px;display:none;margin-top:15px; font-size: 1.1rem;">تأكيد الاشتراك <i class="fa-solid fa-check"></i></button></form><p style="text-align:center;margin-top:20px;font-size:1rem; color: var(--txt2);">ولديك حساب بالفعل؟ <a href="javascript:void(0)" onclick="toggleAuth('login')" style="color:var(--blue); font-weight: 700; text-decoration: none;">سجل دخول</a></p></div></div></div></div>
+<div id="policy-popup" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;justify-content:center;align-items:center;z-index:3000"><div class="pol-ct" style="background:var(--card);padding:40px;border-radius:24px;max-width:600px;max-height:85vh;overflow-y:auto;color:var(--txt); border: 2px solid var(--main); box-shadow: var(--luxury-glow);"><h3 style="color:var(--main);margin-bottom:20px; font-size: 1.5rem;"><i class="fa-solid fa-shield-halved"></i> سياسة المنصة</h3><ul style="line-height: 1.8; color: var(--txt2); font-size: 1.05rem; margin-bottom: 25px; padding-right: 20px;"><li style="margin-bottom: 10px;">⚠️ عدد الأجهزة المسموح بها: <b>واحد فقط</b>. استخدام أكثر من جهاز = إيقاف الحساب فوراً.</li><li style="margin-bottom: 10px;">🚫 تسريب أي فيديو أو ملف = حظر نهائي.</li><li style="margin-bottom: 10px;">📚 عدم مراكمة المحاضرات لحد كبير = حظر فوري.</li></ul><p style="text-align:center;font-weight:800;margin-top:20px;color:var(--main); font-size: 1.1rem;">بمجرد اشتراكك تكون موافق على كل الشروط ✅</p><button class="btn-m btn-s" style="width: 100%; padding: 14px; margin-top: 20px; font-size: 1.1rem;" onclick="acceptPol()">موافق، أرسل التسجيل</button></div></div>
+
+<!-- زر ولي أمر الواتساب العائم -->
+<a id="waFloat" href="https://wa.me/201008673565" target="_blank" class="whatsapp-float">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<footer>
+    <!-- البرج الملكي كعلامة مائية وحيدة وفخمة خلف نصوص الفوتر وبدون أي شعار مكرر -->
+    <img src="https://i.ibb.co/C5TgT8DQ/Chat-GPT-Image-16-2026-03-17-47.png" alt="Footer Big Ben" style="position: absolute; bottom: 0; left: 2%; height: 95%; width: auto; pointer-events: none; user-select: none; z-index: 0; opacity: 0.22; filter: invert(0.95) brightness(0.9) contrast(1.2) drop-shadow(0 0 20px rgba(79, 172, 254, 0.45));">
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;max-width:1200px;margin:0 auto; align-items: center; position: relative; z-index: 1;">
+        <div>
+            <h3 style="margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid rgba(255,255,255,0.1);display:inline-block;font-size:1.4rem">من نحن</h3>
+            <p style="line-height:1.8;color:#94a3b8;font-size:1rem">منصة <span class="signature-font" style="font-size: 1.5rem; color: #fff;">Miss Eman Mamdouh</span> التعليمية - بوابتك للتفوق في اللغة الإنجليزية بأحدث التقنيات وأفضل طرق الشرح المبتكرة.</p>
+        </div>
+        <div>
+            <h3 style="margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid rgba(255,255,255,0.1);display:inline-block;font-size:1.4rem">تواصل معنا</h3>
+            <ul style="padding:0;list-style:none;font-size:1rem; color: #94a3b8; line-height: 2;" id="footerContactList">
+                <li><i class="fa-solid fa-envelope" style="color:var(--blue); width: 25px;"></i> info@eman-english.com</li>
+                <li><i class="fa-solid fa-phone" style="color:var(--blue); width: 25px;"></i> <span id="fPhone1">+20 100 867 3565</span></li>              
+                <li><i class="fa-solid fa-location-dot" style="color:var(--blue); width: 25px;"></i> قنا، نجع حمادي، مصر</li>
+            </ul>
+        </div>
+        <div>
+            <h3 style="margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid rgba(255,255,255,0.1);display:inline-block;font-size:1.4rem">تابعنا على</h3>
+            <div class="social-ic" id="footerSocial">
+                <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+            
+            <!-- جروبات التليجرام الصغيرة تحت أزرار السوشيال ميديا مباشرة -->
+            <h4 style="margin-top:25px; margin-bottom:10px; font-size:1.1rem; color:#fff; font-weight: 800;">جروبات التليجرام 📢</h4>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                <a href="https://t.me/your_telegram_1" target="_blank" class="tg-small-btn" title="الصف الأول الثانوي">
+                    <i class="fa-brands fa-telegram"></i> 1ث
+                </a>
+                <a href="https://t.me/your_telegram_2" target="_blank" class="tg-small-btn" title="الصف الثاني الثانوي">
+                    <i class="fa-brands fa-telegram"></i> 2ث
+                </a>
+                <a href="https://t.me/your_telegram_3" target="_blank" class="tg-small-btn" title="الصف الثالث الثانوي">
+                    <i class="fa-brands fa-telegram"></i> 3ث
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center;margin-top:30px;color:#64748b;font-size:.9rem;border-top:2px solid rgba(255,255,255,.08);padding-top:20px; position: relative; z-index: 1;">
+        جميع الحقوق محفوظة © 2026 <span class="signature-font" style="font-size: 1.2rem; color: #fff;">Miss Eman Mamdouh</span><br>
+        <span style="font-size:.8rem; display: inline-block; margin-top: 8px;">تم التطوير بكل إتقان بواسطة <a href="#" style="color:var(--blue);text-decoration:none;font-weight:800">Eng. Elaf Ashraf</a></span>
+    </div>
+</footer>
+
+<!-- ربط ملفات الداتابيز والـ API (تظل كما هي تماماً لتشغيل العمليات المنطقية) -->
+<script src="db.js"></script>
+<script src="api.js"></script>
+
+<script>
+let NS=[],CV='home',logged=false,CU=null,exTmr=null,exTL=1800,SA={},CQI=0,currentExamId=null,currentExamAttempt=0,currentCourseId=null;
+let currentExamQuestions=[];
+const MC='123456';
+const UP=[{t:'Unit 7 & 8',u:'Health + Robots',c:1},{t:'Unit 9 & 10',u:'Tech + Environment',c:2},{t:'Unit 11 & 12',u:'Culture + History',c:3}];
+const GP={'الصف الأول الثانوي':{tr:295,mo:100},'الصف الثاني الثانوي':{tr:295,mo:100},'الصف الثالث الثانوي':{tr:550,mo:180}};
+const grades=['الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
+
+const imgs=['', '', ''];
+const clrs=['vc-1','vc-2','vc-3'],tags=['vt-1','vt-2','vt-3'],btns=['ba-1','ba-2','ba-3'];
+
+// دوال فتح وإغلاق المودال الخاص بطلب الكتب
+function openBooksModal() {
+    document.getElementById('booksModal').classList.add('show-modal');
+}
+function closeBooksModal() {
+    document.getElementById('booksModal').classList.remove('show-modal');
+}
+
+function toggleTheme(){
+    const b=document.body;
+    if(b.getAttribute('data-theme')==='dark'){
+        b.removeAttribute('data-theme');
+        localStorage.setItem('th','l');
+    }else{
+        b.setAttribute('data-theme','dark');
+        localStorage.setItem('th','d');
+    }
+}
+(function(){
+    if(localStorage.getItem('th')==='d'){
+        document.body.setAttribute('data-theme','dark');
+    }
+    loadSiteSettings();
+})();
+
+function loadSiteSettings(){
+    if(typeof API === 'undefined') return;
+    const settings=API.getSettings();
+    if(!settings)return;
+    if(settings.stat_students)document.querySelector('#statsBar .stat-item:nth-child(1) h2').setAttribute('data-target',settings.stat_students);
+    if(settings.stat_youtube)document.querySelector('#statsBar .stat-item:nth-child(2) h2').setAttribute('data-target',settings.stat_youtube);
+    if(settings.stat_facebook)document.querySelector('#statsBar .stat-item:nth-child(3) h2').setAttribute('data-target',settings.stat_facebook);
+    const waFloat = document.getElementById('waFloat');
+    if(waFloat && settings.whatsapp_url) waFloat.href=settings.whatsapp_url;
+    if(settings.phone1)document.getElementById('fPhone1').textContent=settings.phone1;
+}
+
+function showV(id){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    CV=id;
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(reveal,100);
+}
+function navigateTo(id){NS.push(CV);showV(id)}
+function backStep(){NS.length>0?showV(NS.pop()):showV('home')}
+function showHome(){NS=[];showV('home')}
+function toggleNotifications(){const drop=document.getElementById('notifDrop');drop.classList.toggle('open')}
+function loadNotifications(){
+    if(!CU || typeof API === 'undefined')return;
+    const notifs=API.getNotificationsForStudent(CU.id,CU.grade);
+    const unread=API.getUnreadCount(CU.id,CU.grade);
+    const badge=document.getElementById('notifBadge');
+    badge.textContent=unread>0?unread:'';
+    badge.setAttribute('data-count',unread);
+}
+function readNotif(id){if(typeof API !== 'undefined') API.markNotificationRead(id,CU.id);loadNotifications()}
+document.addEventListener('click',function(e){
+    const btn=document.getElementById('notifBtn');const drop=document.getElementById('notifDrop');if(btn&&!btn.contains(e.target)){drop.classList.remove('open')}
+    const booksModal = document.getElementById('booksModal');
+    if(e.target === booksModal) closeBooksModal();
+});
+function scrollToSubscribe(){if(!logged){openAuth('register');return}document.getElementById('gradesSection').scrollIntoView({behavior:'smooth'})}
+function showCodeSection(){const s=document.getElementById('codeSec');s.style.display=s.style.display==='block'?'none':'block'}
+
+function buildCards(containerId,data,type){const c=document.getElementById(containerId);c.innerHTML='';data.forEach((item,i)=>{const ci=i%3;
+c.innerHTML+=`<div class="v-card ${clrs[ci]}"><div class="vc-img-placeholder"><div class="img-upload-placeholder">[ مكان الصورة ]</div></div><div class="vc-tag ${tags[ci]}">${item.label||grades[ci]}</div><div class="vc-body"><h5>${item.title}</h5>${item.desc?'<p>'+item.desc+'</p>':''}${item.price?'<div class="vc-sub"><span style="font-weight:bold">'+item.price+'</span></div>':''}</div><div class="vc-foot"><a href="javascript:void(0)" class="btn-a ${btns[ci]}" onclick="${item.onclick}">دخول <i class="fa-solid fa-arrow-left"></i></a></div></div>`})}
+
+function goToUnitReviewSelect(){buildCards('urSelCards',grades.map((g,i)=>({label:g,title:'مراجعة يونت - '+g.replace('الصف ',''),price:(GP[g]||{tr:295}).tr+' ج.م',onclick:`goToUnitReviewUnits('${g}',${(GP[g]||{tr:295}).tr})`})));navigateTo('unitRevSel')}
+function goToUnitReviewUnits(name,price){document.getElementById('urTitle').innerText='مراجعة يونت - '+name;document.getElementById('urPrice').innerText=price;const c=document.getElementById('urPairsC');c.innerHTML='';UP.forEach((p,i)=>{
+c.innerHTML+=`<div class="v-card ${clrs[i]}"><div class="vc-img-placeholder"><div class="img-upload-placeholder">[ مكان الصورة ]</div></div><div class="vc-tag ${tags[i]}">${p.t}</div><div class="vc-body"><h5>مراجعة ${p.t}</h5><p>${p.u}</p></div><div class="vc-foot"><a href="javascript:void(0)" class="btn-a ${btns[i]}" onclick="goToFinalPage('مراجعة ${p.t}',${price})">دخول <i class="fa-solid fa-arrow-left"></i></a></div></div>`});navigateTo('unitRevUnits')}
+function goToFinalReview(){buildCards('frCards',grades.map((g,i)=>({label:g,title:'مراجعة نهائية - '+g.replace('الصف ',''),price:(GP[g]||{tr:295}).tr+' ج.م',onclick:`goToFinalPage('مراجعة نهائية - ${g}',${(GP[g]||{tr:295}).tr})`})));navigateTo('finalRev')}
+
+function goToGradeOptions(grade){document.getElementById('goTitle').innerText=grade;const p=GP[grade]||{tr:295,mo:100};document.getElementById('goCards').innerHTML=`<div class="grade-card" onclick="goToFinalPage('${grade} - ترم كامل',${p.tr})"><h4>📚 ترم كامل</h4><div class="gc-price" style="color:#10b981">${p.tr} ج.م</div><ul><li>كل الوحدات</li><li>جميع الامتحانات</li><li>كل الملفات</li></ul><br><a href="javascript:void(0)" class="btn-m btn-s" style="padding:12px 35px; width:100%;">دخول الكورس</a></div><div class="grade-card" onclick="goToFinalPage('${grade} - شهر 1',${p.mo})"><h4>📅 الشهر الأول</h4><div class="gc-price" style="color:#38bdf8">${p.mo} ج.م/شهر</div><ul><li>محتوى الشهر الأول</li><li>امتحانات الشهر</li><li>تجديد شهري</li></ul><br><a href="javascript:void(0)" class="btn-m btn-o" style="padding:12px 35px; width:100%;">دخول الكورس</a></div>`;navigateTo('gradeOpts')}
+
+function goToFinalPage(name,price,courseId){
+    currentCourseId=courseId||null;
+    
+    const gTitleEl = document.getElementById('gTitle');
+    if (gTitleEl) gTitleEl.innerText = name;
+    
+    const cPriceEl = document.getElementById('cPrice');
+    if (cPriceEl) cPriceEl.innerText = price;
+    
+    const isFree = (price==='مجاني'||price===0||price==='0');
+    const t = document.getElementById('cDetTitle');
+    const b = document.getElementById('cBadge');
+    
+    if (t) {
+        if(name.includes('التأسيس')) t.innerText='كورس التأسيس الشامل 🚀';
+        else if(name.includes('مراجعة نهائية')) t.innerText='لماذا تشترك في المراجعة النهائية؟ 🚀';
+        else if(name.includes('مراجعة')) t.innerText='لماذا تشترك في مراجعة اليونت؟ 🚀';
+        else t.innerText='لماذا تشترك في هذا الكورس؟ 🚀';
+    }
+    
+    const datesDiv = document.getElementById('courseDates');
+    if (datesDiv) {
+        if(courseId && typeof API !== 'undefined'){
+            const course=API.getCourse(courseId);
+            if(course&&course.startDate){
+                datesDiv.innerHTML=`<div class="sub-date-item"><i class="fa-solid fa-calendar-plus"></i> بداية: ${course.startDate}</div><div class="sub-date-item"><i class="fa-solid fa-calendar-check"></i> نهاية: ${course.endDate||'مفتوح'}</div>`;
+            }else{
+                datesDiv.innerHTML='';
+            }
+        }else{
+            datesDiv.innerHTML='';
+        }
+    }
+    
+    if(isFree){
+        if(b){
+            b.innerHTML='<i class="fas fa-gift"></i> مجاني';
+            b.style.cssText='display:block;width:fit-content;margin:15px auto 0;padding:10px 30px;border-radius:50px;font-weight:bold;color:#10b981;border:1px solid #10b981;background:rgba(16,185,129,.1)';
+        }
+        const codeSec = document.getElementById('codeSec');
+        if (codeSec) codeSec.style.display='none';
+    }else{
+        if(b){
+            b.innerHTML='<i class="fas fa-tag"></i> '+price+' ج.م';
+            b.style.cssText='display:block;width:fit-content;margin:15px auto 0;padding:10px 30px;border-radius:50px;font-weight:bold;color:#f59e0b;border:1px solid #f59e0b;background:rgba(245,158,11,.1)';
+        }
+        const codeSec = document.getElementById('codeSec');
+        if (codeSec) codeSec.style.display='none';
+        
+        const unitsContainer = document.getElementById('unitsContainer');
+        if (unitsContainer) {
+            unitsContainer.innerHTML='<p style="text-align:center;color:var(--txt2);padding:40px">📚 اشترك أولاً لعرض المحتوى</p>';
+        }
+    }
+    navigateTo('course');
+}
+
+function openAuth(t){document.getElementById('auth-overlay').style.display='flex';toggleAuth(t)}
+function closeAuth(){document.getElementById('auth-overlay').style.display='none'}
+function toggleAuth(t){document.getElementById('loginBox').style.display='none';document.getElementById('regBox').style.display='none';if(t==='login')document.getElementById('loginBox').style.display='block';else document.getElementById('regBox').style.display='block'}
+function handleLogin(e){e.preventDefault(); if(typeof API !== 'undefined') { const user=API.login('test','test'); if(user) { logged=true; CU=user; closeAuth(); } }}
+function handleReg(e){e.preventDefault(); if(typeof API !== 'undefined') { const result=API.register({}); if(result.success) { logged=true; CU=result.user; closeAuth(); } }}
+document.getElementById('showPolBtn')?.addEventListener('click',()=>document.getElementById('policy-popup').style.display='flex');
+function acceptPol(){document.getElementById('policy-popup').style.display='none';const btn=document.getElementById('regSubBtn');if(btn)btn.style.display='block'}
+
+let ctAnim=false;
+function animCt(){if(ctAnim)return;const b=document.getElementById('statsBar');if(!b)return;const r=b.getBoundingClientRect();if(r.top<window.innerHeight-80&&r.bottom>0){ctAnim=true;b.querySelectorAll('h2[data-target]').forEach(c=>{const t=parseInt(c.getAttribute('data-target'));const s=performance.now();function u(n){const p=Math.min((n-s)/2000,1);c.textContent='+'+Math.floor((1-Math.pow(1-p,3))*t)+'K';if(p<1)requestAnimationFrame(u);else c.textContent='+'+t+'K'}requestAnimationFrame(u)})}}
+function reveal(){document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-40)el.classList.add('active')});animCt()}
+
+// تشغيل الفعاليات التفاعلية الأساسية فور تحميل الصفحة
+window.onload = function () {
+    reveal();
+}
+
+window.addEventListener('scroll', function() {
+    reveal();
+});
+
+window.addEventListener('resize', function() {
+    reveal();
+});
+
+document.getElementById('loginNavBtn')?.addEventListener('click',()=>openAuth('login'));
+document.getElementById('subscribeNavBtn')?.addEventListener('click',()=>{if(!logged){openAuth('register')}else{scrollToSubscribe()}});
+document.getElementById('startJourneyBtn')?.addEventListener('click',()=>scrollToSubscribe());
+
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+const isDarkTheme = localStorage.getItem('th') === 'd';
+if (isDarkTheme) body.setAttribute('data-theme','dark');
+themeToggle?.addEventListener('click', toggleTheme);
+</script>
+</body>
+</html>
